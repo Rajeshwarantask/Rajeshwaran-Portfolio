@@ -111,26 +111,9 @@ button{font-family:inherit; cursor:pointer;}
 .secTitle em{font-style:italic; color:var(--gold);}
 .rule{width:48px; height:3px; background:linear-gradient(90deg,var(--gold),var(--teal)); border-radius:999px;}
 
-/* ---------- About ---------- */
-.aboutSection{background:var(--cream2); padding:5rem 0;}
-.aboutGrid{display:grid; grid-template-columns:1fr 420px; gap:3rem; align-items:start;}
-.aboutLeft p{color:var(--ink2); font-size:1rem; line-height:1.85; margin-bottom:.8rem;}
-.aboutLeft strong{color:var(--ink);}
-.tealText{color:var(--teal); font-weight:500;}
-.box{background:var(--card); border:1px solid var(--cream3); border-radius:14px; box-shadow:var(--shadow); padding:1.5rem; margin-bottom:1rem;}
-.boxTitle{font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:1rem;}
-.infoRow{display:flex; align-items:flex-start; gap:.9rem; margin-bottom:.9rem;}
-.infoRow:last-child{margin-bottom:0;}
-.infoIcon{width:36px; height:36px; min-width:36px; border-radius:8px; background:rgba(200,148,58,.1); border:1px solid rgba(200,148,58,.2); display:flex; align-items:center; justify-content:center; font-size:.95rem;}
-.infoLabel{display:block; font-size:.7rem; color:var(--muted); font-weight:500; text-transform:uppercase; letter-spacing:.06em;}
-.infoValue{font-size:.88rem; color:var(--ink2); word-break:break-word;}
-.connectLink{display:flex; align-items:center; gap:.8rem; color:var(--ink2); font-size:.88rem; padding:.75rem 1rem; border-radius:10px; border:1px solid var(--cream3); background:var(--card); transition:all .25s; word-break:break-all; margin-bottom:.5rem;}
-.connectLink:last-child{margin-bottom:0;}
-.connectLink:hover{border-color:var(--gold); color:var(--gold); transform:translateX(4px);}
-@media(max-width:1024px){.aboutGrid{grid-template-columns:1fr;}}
 
 /* ---------- Experience ---------- */
-.expSection{padding:5rem 0;}
+.expSection{background:var(--cream2); padding:5rem 0;}
 .expStack{display:flex; flex-direction:column; gap:1.25rem;}
 .expCard{background:var(--card); border:1px solid var(--cream3); border-radius:18px; box-shadow:var(--shadow); border-left:3px solid transparent; padding:2rem; transition:opacity .7s ease, transform .7s ease, border-left-color .35s, box-shadow .35s;}
 .expCard:hover{border-left-color:var(--gold); transform:translateX(4px); box-shadow:var(--shadow-lg);}
@@ -144,6 +127,51 @@ button{font-family:inherit; cursor:pointer;}
 .point{color:var(--muted); font-size:.9rem; line-height:1.65; padding-left:1.3rem; position:relative; margin-bottom:.5rem;}
 .point::before{content:'→'; position:absolute; left:0; color:var(--gold); font-weight:600;}
 @media(max-width:600px){.expInner{grid-template-columns:1fr;} .expIndex{font-size:1.8rem;}}
+
+.goldShine {
+  --band: 8em;
+  --duration: 24s;
+
+  color: var(--muted);
+
+  background-image:
+    linear-gradient(110deg,
+      rgba(218, 165, 32, 0.95)  0%,
+      rgba(255, 193, 55, 0.95) 20%,
+      rgba(255, 215, 105, 1)   37%,
+      #ffe5a0                 50%,
+      rgba(255, 190, 45, 1)   63%,
+      rgba(230, 166, 43, 0.95) 80%,
+      rgba(196, 139, 28, 0.95) 100%
+    ),
+    linear-gradient(var(--ink), var(--ink));
+
+  background-size: var(--band) 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: calc(-1 * var(--band)) 0, 0 0;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: goldShimmer var(--duration) linear infinite;
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: calc(-1 * var(--band)) 0, 0 0;
+  }
+  92%, 100% {
+    background-position: calc(100% + var(--band)) 0, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goldShine {
+    animation: none;
+  }
+}
+
 
 /* ---------- Projects ---------- */
 .projSection{background:var(--cream2); padding:5rem 0;}
@@ -186,7 +214,7 @@ button{font-family:inherit; cursor:pointer;}
 .testiinfo{display:flex;align-items:center;gap:8px;}.testiinfo span{display:inline;white-space:nowrap;}.testiQuoteIcon{font-size:32px;}.testiName{font-weight:600;}.testiRole{color:#777;}
 
 /* ---------- Skills ---------- */
-.skillsSection{padding:5rem 0;}
+.skillsSection{padding:4.5rem 0;}
 .skillsLayout{display:grid; grid-template-columns:300px 1fr; gap:3rem; align-items:start;}
 .skillsIntro p{color:var(--muted); line-height:1.85; font-size:.95rem; margin-bottom:1rem;}
 .skillsIntro strong{color:var(--ink2);}
@@ -201,15 +229,15 @@ button{font-family:inherit; cursor:pointer;}
 .sgTag:hover{background:rgba(200,148,58,.1); border-color:rgba(200,148,58,.3); color:var(--gold);}
 @media(max-width:1024px){.skillsLayout{grid-template-columns:1fr;}}
 @media(max-width:600px){.skillsGrid{grid-template-columns:1fr;}}
-.logo-marquee{margin-top:3rem; margin-bottom:-6rem; overflow:hidden; position:relative; width:100%; mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent); -webkit-mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);}
+.logo-marquee{margin-top:1.5rem; margin-bottom:0rem; overflow:hidden; position:relative; width:100%; mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent); -webkit-mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);}
 .logo-track{display:flex; align-items:center; gap:3rem; width:max-content; animation:marquee 35s linear infinite;}
-.logo-track img{width:42px; height:42px; flex-shrink:0; transition:.3s ease; opacity:1; filter:none;}
+.logo-track img{width:42px; height:52px; flex-shrink:0; transition:.3s ease; opacity:1; filter:none;}
 .logo-track img:hover{transform:translateY(-5px) scale(1.15);}
 @keyframes marquee{from{transform:translateX(0);} to{transform:translateX(-50%);}}
 
 
 /* ---------- Certifications (replaces "Freelance services" slot) ---------- */
-.certSection{background:var(--cream2); padding:5rem 0;}
+.certSection{padding:5rem 0;}
 .certGrid{display:grid; grid-template-columns:repeat(4,1fr); gap:1.25rem; margin-bottom:3rem;}
 .certCard{background:var(--card); border:1px solid var(--cream3); border-radius:18px; box-shadow:var(--shadow); padding:1.75rem; transition:all .35s;}
 .certCard:hover{transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:var(--border);}
@@ -253,6 +281,7 @@ a.cValue:hover{color:var(--gold);}
 .label{font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600; display:block; margin-bottom:.4rem;}
 .input{background:var(--cream2); border:1px solid var(--cream3); color:var(--ink); font-family:var(--ff-sans); font-size:.9rem; padding:.85rem 1rem; border-radius:10px; transition:border-color .25s, box-shadow .25s; resize:none; width:100%; display:block;}
 .input:focus{border-color:var(--gold); box-shadow:0 0 0 3px rgba(200,148,58,.12); outline:none;}
+.fieldHint {font-size: 11px;color: #d37979b6;margin: -8px 0 8px;font-weight: 400;}
 .submitBtn{background:var(--ink); color:var(--cream); border:none; padding:1rem; border-radius:10px; font-family:var(--ff-sans); font-size:.9rem; font-weight:600; letter-spacing:.03em; transition:all .25s; cursor:pointer; width:100%; display:block;}
 .submitBtn:hover{background:var(--gold); transform:translateY(-2px); box-shadow:0 10px 30px rgba(200,148,58,.25); color:#fff;}
 .fnote{font-size:.78rem; text-align:center; margin-top:.5rem; color:var(--muted);}
@@ -260,7 +289,7 @@ a.cValue:hover{color:var(--gold);}
 @media(max-width:600px){.formRow{grid-template-columns:1fr;}}
 
 /* ---------- Footer ---------- */
-.footer{background:var(--ink); color:rgba(250,247,242,.6); padding:2.5rem clamp(1rem,4vw,3rem);}
+.footer{background:var(--ink); color:rgba(250,247,242,.6); padding:1rem clamp(1rem,4vw,3rem);}
 .footer .inner{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;}
 .footerLogo{font-family:var(--ff-serif); color:var(--gold); font-size:1.1rem; font-weight:900; font-style:italic;}
 .copy{font-size:.82rem;}
@@ -279,13 +308,12 @@ a.cValue:hover{color:var(--gold);}
 
 <nav class="navbar" id="navbar">
   <div class="inner">
-    <div class="logo">RM<em>.</em></div>
+    <div class="logo"><em>RM</em></div>
     <ul class="navLinks" id="navLinks">
       <li><a class="navLink" href="#home">Home</a></li>
-      <li><a class="navLink" href="#about">About</a></li>
-      <li><a class="navLink" href="#experience">Experience</a></li>
       <li><a class="navLink" href="#projects">Projects</a></li>
       <li><a class="navLink" href="#skills">Skills</a></li>
+      <li><a class="navLink" href="#experience">Experience</a></li>
       <li><a class="navLink" href="#certifications">Certifications</a></li>
       <li><a class="navLink" href="#contact">Contact</a></li>
     </ul>
@@ -298,10 +326,9 @@ a.cValue:hover{color:var(--gold);}
 
 <div class="mobileNav" id="mobileNav">
   <a class="mobileLink" href="#home">Home</a>
-  <a class="mobileLink" href="#about">About</a>
-  <a class="mobileLink" href="#experience">Experience</a>
   <a class="mobileLink" href="#projects">Projects</a>
   <a class="mobileLink" href="#skills">Skills</a>
+  <a class="mobileLink" href="#experience">Experience</a>
   <a class="mobileLink" href="#certifications">Certifications</a>
   <a class="mobileLink" href="#contact">Contact</a>
   <a href="#contact" class="mobileHireBtn">Hire Me</a>
@@ -312,10 +339,10 @@ a.cValue:hover{color:var(--gold);}
   <div class="heroBgText">RM</div>
   <div class="heroRow">
     <div class="heroLeft">
-      <span class="chip"><span class="blinkDot"></span>Available for opportunities</span>
+      <span class="chip"><span class="blinkDot"></span>Open to Full-Time Opportunities</span>
       <h1 class="heroName">Rajeshwaran<span class="nameEm"> M</span></h1>
-      <p class="heroRole"><strong id="typedRole">Full-Stack Developer</strong><span class="cursor">|</span></p>
-      <p class="heroDesc">Software developer building full-stack applications with JavaScript, React, Node.js, Express, PostgreSQL, and MongoDB, alongside systems programming in C++ and Python. Independently designed and shipped four complete applications — financial tracking, scheduling, and productivity tooling — end to end, from database design to deployed UI.</p>
+      <p class="heroRole"><strong id="typedRole">Software Developer</strong><span class="cursor">|</span></p>
+      <p class="heroDesc"><span class="goldShine">Software developer building full-stack applications with JavaScript, React, Node.js, Express, PostgreSQL, and MongoDB, alongside systems programming in C++ and Python. My work spans frontend development, backend logic, database design, and deployment, with a focus on making features reliable and practical to use. I prefer understanding a problem before choosing how to solve it, and I take ownership of the implementation through testing and debugging.</span></p>
       <div class="heroBtns">
         <a href="#projects" class="btnSolid">View My Work →</a>
         <a href="Rajeshwaran_Resume.pdf" download class="btnOutline">Download Resume ↓</a>
@@ -329,19 +356,19 @@ a.cValue:hover{color:var(--gold);}
     </div>
     <div class="heroRight">
       <div class="heroCard">
-        <div class="cardLabel">Currently</div>
+        <div class="cardLabel">Education</div>
         <div class="cardTitle">B.Tech, Information Technology</div>
         <div class="cardSub">SRM Institute of Science and Technology · <b>CGPA 9.25/10</b> · Sep 2022 - May 2026</div>
         <span class="cardTag">Class of 2026</span>
       </div>
       <div class="heroCard">
         <div class="cardLabel">Featured Project</div>
-        <div class="cardTitle">Community Loan Management System</div>
-        <div class="cardSub">Full-stack PWA tracking ₹10M+ in loans for 40+ active borrowers.</div>
-        <span class="cardTag">React · Node.js · PostgreSQL</span>
+        <div class="cardTitle">FaultLine — API Failure Simulation Platform</div>
+        <div class="cardSub">A developer tool for simulating API failures, inspecting request execution, and testing application resilience.</div>
+        <span class="cardTag">JavaScript · React · Node.js · Express · PostgreSQL</span>
       </div>
       <div class="statsRow">
-        <div class="stat"><div class="statNum">4+</div><div class="statLabel">Apps Shipped</div></div>
+        <div class="stat"><div class="statNum">3+</div><div class="statLabel">Apps Shipped</div></div>
         <div class="stat"><div class="statNum">40+</div><div class="statLabel">Active Users</div></div>
         <div class="stat"><div class="statNum">₹10M+</div><div class="statLabel">Loans Tracked</div></div>
       </div>
@@ -359,6 +386,24 @@ a.cValue:hover{color:var(--gold);}
       <div class="rule"></div>
     </div>
     <div class="projGrid">
+      <div class="projCard reveal">
+        <div class="emoji">⌯⌲</div>
+        <div>
+          <div class="projTitle">API Failure Simulation & Resilience-Testing Platform</div>
+          <div class="projMeta">Aug 2026 – Sep 2026</div>
+        </div>
+        <p class="projDesc">Built to simulate unreliable API behavior in a controlled environment, allowing developers to reproduce failures, inspect request execution, and test how applications respond to errors, degraded services, and recovery scenarios.</p>
+        <ul class="projPoints">
+            <li>Engineered a programmable request interception engine matching method, path, headers, query parameters, and request body</li>
+            <li>Implemented 15 failure conditions covering HTTP errors, timeouts, latency, connection failures, and malformed responses.</li>
+            <li>Developed deterministic resilience workflows with seeded probability, replay, and multi-step failure/recovery attempts</li>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">TypeScript</span></div>
+        <div style="display: flex; flex-direction: row; gap: 16px; align-items: center;">
+          <a class="projLink" href="https://github.com/Rajeshwarantask/API-Failure-app" target="_blank" rel="noopener">View on GitHub →</a>
+          <a class="projLink" href="https://faultline-api-app.vercel.app/" target="_blank" rel="noopener">View Live Project →</a>
+        </div>
+      </div>
+
       <div class="projCard flipCard reveal">
         <div class="cardInner">
           <div class="cardFront">
@@ -418,39 +463,23 @@ a.cValue:hover{color:var(--gold);}
           </div>
         </div>
       </div>
-      <div class="projCard reveal">
-        <div class="emoji">⌯⌲</div>
-        <div>
-          <div class="projTitle">API Failure Simulation & Resilience-Testing Platform</div>
-          <div class="projMeta">Aug 2026 – Sep 2026</div>
-        </div>
-        <p class="projDesc">Built to simulate unreliable API behavior in a controlled environment, allowing developers to reproduce failures, inspect request execution, and test how applications respond to errors, degraded services, and recovery scenarios.</p>
-        <ul class="projPoints">
-            <li>Engineered a programmable request interception engine matching method, path, headers, query parameters, and request body</li>
-            <li>Implemented 15 failure conditions covering HTTP errors, timeouts, latency, connection failures, and malformed responses.</li>
-            <li>Developed deterministic resilience workflows with seeded probability, replay, and multi-step failure/recovery attempts</li>
-            <div class="tags"><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">TypeScript</span></div>
-        <div style="display: flex; flex-direction: row; gap: 16px; align-items: center;">
-          <a class="projLink" href="https://github.com/Rajeshwarantask/API-Failure-app" target="_blank" rel="noopener">View on GitHub →</a>
-          <a class="projLink" href="https://faultline-api-app.vercel.app/" target="_blank" rel="noopener">View Live Project →</a>
-        </div>
-      </div>
+      
       <div class="projCard reveal">
         <div class="emoji">⚙</div>
         <div>
-          <div class="projTitle">Classroom Availability &amp; Allocation System</div>
+          <div class="projTitle">Campus Space Management System</div>
           <div class="projMeta">Jan 2025 – Jul 2025</div>
         </div>
-        <p class="projDesc">Smart scheduling app that optimizes classroom usage and eliminate hallway wandering — instant classroom, lab, and faculty availability checks without physical verification.</p>
+        <p class="projDesc">A campus resource management platform that uses institutional timetable data to help students and faculty discover available classrooms, labs and academic schedules, while supporting resource booking and conflict-aware planning.</p>
         <ul class="projPoints">
-            <li>Engineered multi-resource search workflows — Class rooms, projector-equipped spaces, and faculty — querying schedules across 8 periods; returns occupancy context for taken slots and suggests an alternative free resource.</li>
-          <li>11 REST API endpoints powering room search and real-time scheduling</li>
-          <li>Set-based lookups replacing array scans for O(1) occupancy checks</li>
+          <li>Built a shared timetable-driven engine to determine availability across classrooms, labs, faculty and student sections.</li>
+          <li>Implemented resource discovery, detailed room lookup and classroom/lab reservations with availability and operational checks.</li>
+          <li>Developed conflict-aware resource planning with alternative suggestions, alongside dashboards for academic schedules, reservations and room status.</li>
         </ul>
-        <div class="tags"><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">REST API</span><span class="tag">Regex</span></div>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">REST API</span><span class="tag">Express</span></div>
         <div style="display: flex; flex-direction: row; gap: 16px; align-items: center;">
-          <a class="projLink" href="https://github.com/Rajeshwarantask/Classroom-Availability-Checker" target="_blank" rel="noopener">View on GitHub →</a>
-          <a class="projLink" href="https://classroom-availability-checker-51q0.onrender.com/" target="_blank" rel="noopener">View Live Project →</a>
+          <a class="projLink" href="https://github.com/Rajeshwarantask/Campus-Space-Management-App" target="_blank" rel="noopener">View on GitHub →</a>
+          <a class="projLink" href="classroom-web-app-qv.vercel.app" target="_blank" rel="noopener">View Live Project →</a>
         </div>
       </div>
     </div>
@@ -470,8 +499,8 @@ a.cValue:hover{color:var(--gold);}
     </div>
     <div class="skillsLayout">
       <div class="skillsIntro reveal">
-        <p>I work across the <strong>full stack</strong> — from relational and document databases up through REST APIs and responsive React front ends — with systems-level programming in C++ and Python for the fundamentals.</p>
-        <p>Coursework in <strong>Data Structures, Software Engineering, and Machine Learning</strong> rounds out the practical, ship-it experience from my projects.</p>
+        <p>Through my projects, I've worked on <strong>turning requirements into working applications</strong>, designing <strong>feature workflows</strong>, implementing business logic, and connecting different parts of an application into a complete system.</p>
+        <p>I value <strong>understanding the underlying logic</strong>, debugging edge cases, and <strong>building solutions that remain practical to use and maintain.</strong></p>
       </div>
       <div class="skillsGrid">
         <div class="sg reveal">
@@ -480,7 +509,7 @@ a.cValue:hover{color:var(--gold);}
         </div>
         <div class="sg reveal">
           <div class="sgHead"><span class="sgIcon">🗲</span><span class="sgName">Web Development</span></div>
-          <div class="sgTags"><span class="sgTag">React.js</span><span class="sgTag">Node.js</span><span class="sgTag">Express</span><span class="sgTag">HTML</span><span class="sgTag">CSS</span></div>
+          <div class="sgTags"><span class="sgTag">React</span><span class="sgTag">Node</span><span class="sgTag">Express</span><span class="sgTag">HTML</span><span class="sgTag">CSS</span><span class="sgTag">REST APIs</span></div>
         </div>
         <div class="sg reveal">
           <div class="sgHead"><span class="sgIcon">🗄</span><span class="sgName">Databases</span></div>
@@ -488,7 +517,7 @@ a.cValue:hover{color:var(--gold);}
         </div>
         <div class="sg reveal">
           <div class="sgHead"><span class="sgIcon">🛠</span><span class="sgName">Tools</span></div>
-          <div class="sgTags"><span class="sgTag">GitHub</span><span class="sgTag">VS Code</span><span class="sgTag">Postman</span></div>
+          <div class="sgTags"><span class="sgTag">Git</span><span class="sgTag">GitHub</span><span class="sgTag">Postman</span><span class="sgTag">Jira</span><span class="sgTag">Docker</span></div>
         </div>
       </div>
     </div>
@@ -503,7 +532,7 @@ a.cValue:hover{color:var(--gold);}
   <div class="inner">
     <div class="secWrap reveal">
       <p class="eyebrow">Where I've Worked</p>
-      <h2 class="secTitle">Professional <em>Experience</em></h2>
+      <h2 class="secTitle">Working <em>Experience</em></h2>
       <div class="rule"></div>
     </div>
     <div class="expStack">
@@ -515,15 +544,16 @@ a.cValue:hover{color:var(--gold);}
               <span class="company">Freelance Projects</span>
               <span class="badge">Remote</span>
             </div>
-            <div class="role">Front-End Developer · Jan 2026 – Mar 2026</div>
+            <div class="role">Software Engineer · Oct 2025 – Mar 2026</div>
             <ul class="points">
-              <li class="point">Replaced a manual record-keeping process with a web application backed by a relational data model and role-based access control.</li>
-              <li class="point">Designed the admin interface around a small set of core actions, keeping business logic and validation on the backend rather than exposed in the UI.</li>
+              <li class="point">Developed a web-based loan management application to replace manual record-keeping, centralizing member records, loan details, repayment tracking, and outstanding balances.</li>
+              <li class="point">Implemented role-based access and backend validation to manage financial operations and maintain consistency across application workflows. Built an administrative dashboard to monitor repayment activity, pending collections, and member account details.</li>
             </ul>
           </div>
         </div>
       </div>
-      
+</p>
+
 </section>
 
 
@@ -537,7 +567,7 @@ a.cValue:hover{color:var(--gold);}
     </div>
         <div class="certGrid">
             <div class="certCard reveal">
-            <div class="certIcon">☰</div>
+            <div class="certIcon">AI</div>
             <div class="certTitle">Craft Precise Prompts for AI Models</div>
             <div class="certIssuer">IBM </div>
             <div class="certDate">July 2026</div>
@@ -549,7 +579,7 @@ a.cValue:hover{color:var(--gold);}
         <div class="certDate">April 2025</div>
       </div>
       <div class="certCard reveal">
-        <div class="certIcon">🌣</div>
+        <div class="certIcon">⛁</div>
         <div class="certTitle">Big Data Computing — Elite + Silver</div>
         <div class="certIssuer">NPTEL</div>
         <div class="certDate">September 2024</div>
@@ -561,19 +591,23 @@ a.cValue:hover{color:var(--gold);}
         <div class="certDate">July 2023</div>
       </div>
     </div>
-    <div class="cta reveal">
-      <div class="ctaCard">
-        <div class="ctaLeft">
-          <div class="ctaTitle">Have a project in mind?</div>
-          <div class="ctaDesc">I'm graduating in May 2026 and open to full-time roles and freelance work — full-stack builds, dashboards, or anything that needs a developer who ships end to end.</div>
-          <div class="ctaMeta"><span class="ctaBadge">Available Now</span><span class="ctaBadge">Remote-Friendly</span></div>
-        </div>
-        <div class="ctaRight">
-          <a href="#contact" class="ctaBtn">Get In Touch</a>
-          <a href="Rajeshwaran_Resume.pdf" download class="ctaBtnOutline">Download Resume</a>
-        </div>
+    
+<div class="cta reveal">
+  <div class="ctaCard">
+    <div class="ctaLeft">
+      <div class="ctaTitle">Built with curiosity. Driven by problem-solving.</div>
+      <div class="ctaDesc">I enjoy taking ideas beyond the planning stage — understanding the details, working through technical challenges, and turning them into software people can actually use. I'm looking forward to taking on bigger problems, learning from experienced engineers, and contributing to products that make a difference.</div>
+      <div class="ctaMeta">
+        <span class="ctaBadge">Always Learning</span>
+        <span class="ctaBadge">Building with Purpose</span>
       </div>
     </div>
+    <div class="ctaRight">
+      <a href="#contact" class="ctaBtn">Let's Connect</a>
+      <a href="Rajeshwaran_Resume.pdf" download class="ctaBtnOutline">My Resume</a>
+    </div>
+  </div>
+</div>
   </div>
 </section>
 
@@ -590,9 +624,9 @@ a.cValue:hover{color:var(--gold);}
         <div class="contactHeading">Let's build something worth shipping.</div>
         <p class="contactDesc">Whether it's a <strong>full-stack build</strong>, a dashboard that needs to hold up under messy real data, or a freelance project — I'd like to hear about it.</p>
         <div class="cItems">
-          <div class="cItem"><div class="cIc">☎</div><div><span class="cLabel">Phone</span><a class="cValue" href="tel:+919025294435">+91 90252 94435</a></div></div>
+          <div class="cItem"><div class="cIc">☎</div><div><span class="cLabel">Phone</span><a class="cValue" href="tel:+919025294435">+91 9025294435</a></div></div>
           <div class="cItem"><div class="cIc">✉</div><div><span class="cLabel">Email</span><a class="cValue" href="mailto:rajeshwaran9585rajesh@gmail.com">rajeshwaran9585rajesh@gmail.com</a></div></div>
-          <div class="cItem"><div class="cIc">in</div><div><span class="cLabel">LinkedIn</span><a class="cValue" href="https://linkedin.com/in/rajeshwaran9025" target="_blank" rel="noopener">linkedin.com/in/rajeshwaran9025</a></div></div>
+          <div class="cItem"><div class="cIc">in</div><div><span class="cLabel">LinkedIn</span><a class="cValue" href="https://linkedin.com/in/rajeshwaran1" target="_blank" rel="noopener">linkedin.com/in/rajeshwaran1</a></div></div>
           <div class="cItem"><div class="cIc">G</div><div><span class="cLabel">GitHub</span><a class="cValue" href="https://github.com/Rajeshwarantask" target="_blank" rel="noopener">github.com/Rajeshwarantask</a></div></div>
           <div class="cItem"><div class="cIc">🖈</div><div><span class="cLabel">location</span><a class="cValue" target="_blank" rel="noopener">Chennai, TamilNadu</a></div></div>
         </div>
@@ -611,11 +645,13 @@ a.cValue:hover{color:var(--gold);}
           </div>
           <div class="formGroup">
             <label class="label" for="subject">Subject</label>
-            <input class="input" id="subject" name="subject" type="text">
+            <p class="fieldHint">Press Ctrl + Enter to insert a suggested Subject.</p>
+            <input type="text" id="subject" name="subject" class="input" placeholder="Regarding a Software Developer Opportunity" required />
           </div>
           <div class="formGroup">
             <label class="label" for="message">Message *</label>
-            <textarea class="input" id="message" name="message" rows="5" required></textarea>
+            <p class="fieldHint">Press Ctrl + Enter to insert a suggested message.</p>
+            <textarea id="message" name="message" class="input" placeholder="Hi Rajeshwaran, I came across your portfolio and was impressed by your background and work. I'm reaching out regarding....." rows="5" required ></textarea>
           </div>
           <button type="submit" class="submitBtn">Send Message</button>
           <p class="fnote">Opens your email client with this message pre-filled.</p>
@@ -630,7 +666,7 @@ a.cValue:hover{color:var(--gold);}
     <div class="footerLogo">RM</div>
     <div class="copy">© 2026 Rajeshwaran M. Built with <span>React</span> principles, plain HTML &amp; CSS.</div>
     <div class="footerLinks">
-      <a href="https://linkedin.com/in/rajeshwaran9025" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://linkedin.com/in/rajeshwaran1" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/Rajeshwarantask" target="_blank" rel="noopener">GitHub</a>
       <a href="mailto:rajeshwaran9585rajesh@gmail.com">Email</a>
     </div>
@@ -674,7 +710,7 @@ const io = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 // Typing role rotation
-const roles = ['Full-Stack Developer', 'Software Engineer', 'React Developer', 'Node.js Engineer', 'Front-End Developer', 'Software Developer'];
+const roles = ['Software Engineer', 'Full-Stack Developer', 'Backend Developer', 'Software Developer'];
 const typedEl = document.getElementById('typedRole');
 let ri = 0, ci = 0, deleting = false;
 function typeLoop(){
@@ -749,13 +785,40 @@ document.querySelectorAll(".flipCard").forEach(card => {
 
 });
 
-// Contact form -> mailto
-document.getElementById('contactForm').addEventListener('submit', function(e){
-  e.preventDefault();
-  const name = this.name.value, email = this.email.value, subject = this.subject.value || 'Portfolio Contact';
-  const message = this.message.value;
-  const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-  window.location.href = `mailto:rajeshwaran9585rajesh@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+// Suggested subject and message insertion
+const subjectField = document.getElementById('subject');
+const messageField = document.getElementById('message');
+
+function insertSuggestion(field, getSuggestion) {
+  field.addEventListener('keydown', function(e) {
+    if (
+      e.key === 'Enter' &&
+      (e.ctrlKey || e.metaKey) &&
+      !this.value.trim()
+    ) {
+      e.preventDefault();
+      this.value = getSuggestion();
+      this.setSelectionRange(this.value.length, this.value.length);
+      this.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
+}
+
+// Suggested subject
+insertSuggestion(subjectField, () =>
+  'Regarding a Software Developer Opportunity'
+);
+
+// Suggested message
+insertSuggestion(messageField, () => {
+  const recruiterName = document.getElementById('name').value.trim();
+
+  return `Hi Rajeshwaran,
+
+I came across your portfolio and was impressed by your background and work. I'm reaching out regarding a potential [Job Role] opportunity at [Company Name]. I'd love to connect and discuss this further.
+
+Regards,
+${recruiterName || 'Recruiter'}`;
 });
 
 const skills = [
@@ -771,9 +834,11 @@ const skills = [
   "git",
   "github",
   "postman",
-  "vercel",
+  "docker",
   "cplusplus",
-  "python"
+  "python",
+  "githubactions",
+  "jira",
 ];
 
 const track = document.querySelector(".logo-track");
@@ -788,6 +853,8 @@ track.innerHTML = [...skills, ...skills]
     `
   )
   .join("");
+
+
 
 </script>
 </body>
