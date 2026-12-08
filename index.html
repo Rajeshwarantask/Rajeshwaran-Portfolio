@@ -821,6 +821,39 @@ Regards,
 ${recruiterName || 'Recruiter'}`;
 });
 
+
+// Contact form submission
+const contactForm = document.getElementById('contactForm');
+
+contactForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const subject = document.getElementById('subject').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  if (!name || !email || !subject || !message) {
+    alert('Please fill in all required fields.');
+    return;
+  }
+
+  const recipient = 'rajeshwaran9585rajesh@gmail.com';
+
+  const emailBody = `Hi Rajeshwaran,
+
+${message}
+
+Regards,
+${name}
+Email: ${email}`;
+
+  const mailtoLink = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+
+  window.location.href = mailtoLink;
+});
+
+
 const skills = [
   "javascript",
   "typescript",
