@@ -1,227 +1,260 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Rajeshwaran M — Full-stack Software Engineer</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="assets/rm.svg" />
+    <title>Rajeshwaran M — Full-Stack Developer</title>
     <meta
       name="description"
-      content="Rajeshwaran M, full-stack software engineer in Chennai. Explore API failure simulations, community lending software and a campus reservation system, with engineering notes and source code."
-    />
-    <link rel="icon" href="assets/rm.svg" />
-    <link
-      rel="preload"
-      href="assets/dm-sans.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
+      content="Rajeshwaran M — Software developer building full-stack applications with React, Node.js, and MongoDB."
     />
     <link rel="stylesheet" href="style.css" />
-    <script src="portfolio.js" defer></script>
+    <script defer src="portfolio.js"></script>
   </head>
-  <body id="top">
-    <a class="skip" href="#main">Skip to content</a>
-    <header>
-      <div class="wrap bar">
-        <a class="brand" href="#top" aria-label="Rajeshwaran M, home"
-          ><img src="assets/rm.svg" alt="" width="54" height="32"
-        /></a>
-        <nav aria-label="Main">
-          <a href="#projects">Projects</a><a href="#skills">Skills</a
-          ><a href="#experience">Experience</a>
-        </nav>
-        <div class="social">
-          <a href="https://github.com/Rajeshwarantask" aria-label="GitHub"
-            ><img alt="" src="assets/tech/github.svg"
-          /></a>
-          <a href="https://linkedin.com/in/rajeshwaran1" aria-label="LinkedIn"
-            ><img alt="" src="assets/tech/linkedin.svg"
-          /></a>
-        </div>
-        <a href="#contact" class="btn dark"
-          ><svg class="icon" aria-hidden="true">
-            <use href="assets/icons.svg#mail" />
+  <body>
+    <nav class="navbar" id="navbar">
+      <div class="inner">
+        <a href="#home" class="logo">R<em>M</em></a>
+        <ul class="navLinks" id="navLinks">
+          <li><a class="navLink" href="#home">Home</a></li>
+          <li><a class="navLink" href="#projects">Projects</a></li>
+          <li><a class="navLink" href="#skills">Skills</a></li>
+          <li><a class="navLink" href="#experience">Experience</a></li>
+          <li><a class="navLink" href="#certifications">Certifications</a></li>
+          <li><a class="navLink" href="#contact">Contact</a></li>
+        </ul>
+        <button id="theme" aria-label="Dark mode" aria-pressed="false">
+          <svg class="icon" aria-hidden="true">
+            <use href="assets/icons.svg#moon" />
           </svg>
-          Contact me</a
+          <svg class="icon" aria-hidden="true">
+            <use href="assets/icons.svg#sun" />
+          </svg></button
+        ><a href="#contact" class="hireBtn"
+          >Hire Me
+          <svg class="icon" aria-hidden="true">
+            <use href="assets/icons.svg#arrow-up-right" /></svg
+        ></a>
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="mobileNav"
         >
+          <span class="bar bar1"></span><span class="bar bar2"></span
+          ><span class="bar bar3"></span>
+        </button>
       </div>
-    </header>
-    <main id="main" class="wrap">
-      <section class="profile" aria-label="Profile">
-        <div>
-          <div class="meta">
-            <span class="available">Open to work</span
-            ><span
-              ><svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#map-pin" />
-              </svg>
-              Chennai, India</span
+    </nav>
+
+    <div inert class="mobileNav" id="mobileNav">
+      <a class="mobileLink" href="#home">Home</a>
+      <a class="mobileLink" href="#projects">Projects</a>
+      <a class="mobileLink" href="#skills">Skills</a>
+      <a class="mobileLink" href="#experience">Experience</a>
+      <a class="mobileLink" href="#certifications">Certifications</a>
+      <a class="mobileLink" href="#contact">Contact</a>
+      <a href="#contact" class="mobileHireBtn">Hire Me</a>
+    </div>
+
+    <!-- HERO -->
+    <main>
+      <section id="home" class="heroSection">
+        <div class="heroBgText">RM</div>
+        <div class="heroRow">
+          <div class="heroLeft">
+            <span class="chip"
+              ><span class="blinkDot"></span>Open to Full-Time
+              Opportunities</span
             >
+            <h1 class="heroName">Rajeshwaran<span class="nameEm"> M</span></h1>
+            <p class="heroRole">
+              <strong id="typedRole">Full-Stack Software Engineer</strong
+              ><span class="cursor">|</span>
+            </p>
+            <p class="heroDesc">
+              <span class="goldShine"
+                >Software developer building full-stack applications with
+                JavaScript, React, Node.js, Express, PostgreSQL, and MongoDB,
+                alongside systems programming in C++ and Python. My work spans
+                frontend development, backend logic, database design, and
+                deployment, with a focus on making features reliable and
+                practical to use. I prefer understanding a problem before
+                choosing how to solve it, and I take ownership of the
+                implementation through testing and debugging.</span
+              >
+            </p>
+            <div class="heroBtns">
+              <a href="#projects" class="btnSolid"
+                >View My Work
+                <svg class="icon" aria-hidden="true">
+                  <use href="assets/icons.svg#arrow-right" /></svg
+              ></a>
+              <a href="Rajeshwaran_Resume.pdf" download class="btnOutline"
+                >Download Resume
+                <svg class="icon" aria-hidden="true">
+                  <use href="assets/icons.svg#download" /></svg
+              ></a>
+            </div>
+            <div class="heroSoc">
+              <a
+                class="socBtn"
+                href="mailto:rajeshwaran9585rajesh@gmail.com"
+                aria-label="Email"
+                title="Email"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="assets/icons.svg#mail" /></svg
+              ></a>
+              <a
+                class="socBtn"
+                href="https://linkedin.com/in/rajeshwaran1"
+                target="_blank"
+                rel="noopener"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                ><img class="brand" alt="" src="assets/tech/linkedin.svg"
+              /></a>
+              <a
+                class="socBtn"
+                href="https://github.com/Rajeshwarantask"
+                target="_blank"
+                rel="noopener"
+                aria-label="GitHub"
+                title="GitHub"
+                ><img class="brand" alt="" src="assets/tech/github.svg"
+              /></a>
+              <a
+                class="socBtn"
+                href="tel:+919025294435"
+                aria-label="Phone"
+                title="Call"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="assets/icons.svg#phone" /></svg></a
+              ><span class="location"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="assets/icons.svg#map-pin" />
+                </svg>
+                Chennai, India</span
+              >
+            </div>
           </div>
-          <h1>Rajeshwaran M<span>.</span></h1>
-          <p class="role">Full-stack Software Engineer</p>
-          <p class="bio">
-            I build developer tools and web apps, from a platform for testing
-            API failures to a loan tracker used by 40+ borrowers.
-          </p>
-          <div class="actions">
-            <a class="btn primary" href="Rajeshwaran_Resume.pdf" download
-              ><svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#download" />
-              </svg>
-              Download résumé</a
-            ><a class="link" href="#projects"
-              >Explore work
-              <svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#arrow-down" /></svg
-            ></a>
-          </div>
-        </div>
-        <div class="stack">
-          <div class="heading">
-            <h2>Core technologies</h2>
-            <a class="link" href="#skills"
-              >All skills
-              <svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#arrow-right" /></svg
-            ></a>
-          </div>
-          <ul class="logos">
-            <li>
-              <img
-                src="assets/tech/javascript.svg"
-                alt=""
-                width="32"
-                height="32"
-              />JavaScript
-            </li>
-            <li>
-              <img
-                src="assets/tech/typescript.svg"
-                alt=""
-                width="32"
-                height="32"
-              />TypeScript
-            </li>
-            <li>
-              <img
-                src="assets/tech/react.svg"
-                alt=""
-                width="32"
-                height="32"
-              />React
-            </li>
-            <li>
-              <img
-                src="assets/tech/nextjs.svg"
-                alt=""
-                width="32"
-                height="32"
-              />Next.js
-            </li>
-            <li>
-              <img
-                src="assets/tech/nodejs.svg"
-                alt=""
-                width="32"
-                height="32"
-              />Node.js
-            </li>
-            <li>
-              <img
-                src="assets/tech/express.svg"
-                alt=""
-                width="32"
-                height="32"
-              />Express
-            </li>
-            <li>
-              <img
-                src="assets/tech/postgresql.svg"
-                alt=""
-                width="32"
-                height="32"
-              />PostgreSQL
-            </li>
-            <li>
-              <img
-                src="assets/tech/supabase.svg"
-                alt=""
-                width="32"
-                height="32"
-              />Supabase
-            </li>
-            <li>
-              <img
-                src="assets/tech/tailwindcss.svg"
-                alt=""
-                width="32"
-                height="32"
-              />Tailwind
-            </li>
-            <li>
-              <img src="assets/tech/git.svg" alt="" width="32" height="32" />Git
-            </li>
-          </ul>
-        </div>
-      </section>
-      <section id="projects" aria-labelledby="projects-title">
-        <div class="heading shelf">
-          <h2 id="projects-title">Selected projects</h2>
-          <nav aria-label="Select a project">
-            <a href="#faultline"
-              ><svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#activity" />
-              </svg>
-              FaultLine</a
-            >
-            <a href="#vizhuthugal"
-              ><svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#landmark" />
-              </svg>
-              Vizhuthugal</a
-            >
-            <a href="#northstar"
-              ><svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#school" />
-              </svg>
-              Northstar</a
-            >
-          </nav>
-        </div>
-        <article id="faultline">
-          <div class="stage">
-            <div class="brief">
-              <span class="eyebrow">01 / Developer tools</span>
-              <h3>FaultLine</h3>
-              <p>
-                I built a proxy that simulates <strong>15 API failure modes</strong>. Developers can test how their code handles timeouts, rate limits and outages without disrupting live services.
-              </p>
-              <ul class="tags">
-                <li>TypeScript</li>
-                <li>React</li>
-                <li>Node.js</li>
-                <li>PostgreSQL</li>
-              </ul>
-              <div class="actions">
-                <a class="btn dark" href="https://faultline-pi.vercel.app/"
-                  >Live app
+          <div class="heroRight">
+            <div class="heroCard edu">
+              <span class="tile"
+                ><svg class="icon" aria-hidden="true">
+                  <use href="assets/icons.svg#graduation-cap" /></svg
+              ></span>
+              <div>
+                <div class="cardLabel">Education · Class of 2026</div>
+                <div class="cardTitle">B.Tech, Information Technology</div>
+                <div class="cardSub">
+                  SRM Institute of Science and Technology · Sep 2022 – May 2026
+                </div>
+              </div>
+              <div class="grade">9.25<small>CGPA / 10</small></div>
+            </div>
+            <div class="heroCard spotlight">
+              <div class="selector">
+                <span class="cardLabel">Featured project</span
+                ><button aria-label="Previous project">
                   <svg class="icon" aria-hidden="true">
-                    <use href="assets/icons.svg#arrow-up-right" /></svg></a
-                ><a
-                  class="btn outline"
-                  href="https://github.com/Rajeshwarantask/API-Failure-Simulator"
-                  ><img
-                    width="17"
-                    height="17"
-                    alt=""
-                    src="assets/tech/github.svg"
-                  />
-                  Source code</a
+                    <use href="assets/icons.svg#chevron-left" />
+                  </svg></button
+                ><span id="count">1 / 3</span
+                ><button aria-label="Next project">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons.svg#chevron-right" />
+                  </svg>
+                </button>
+              </div>
+              <div aria-live="polite">
+                <a class="slide" href="#faultline"
+                  ><div class="cardTitle">
+                    FaultLine — API Failure Simulation
+                    <svg class="icon" aria-hidden="true">
+                      <use href="assets/icons.svg#arrow-up-right" />
+                    </svg>
+                  </div>
+                  <div class="cardSub">
+                    Simulate 15 types of API failures, inspect requests and
+                    replay recovery attempts.
+                  </div>
+                  <span class="cardTag"
+                    >TypeScript · React · Node.js · Express · PostgreSQL</span
+                  ></a
+                ><a class="slide" href="#vizhuthugal" hidden
+                  ><div class="cardTitle">
+                    Vizhuthugal — Community Loan Management
+                    <svg class="icon" aria-hidden="true">
+                      <use href="assets/icons.svg#arrow-up-right" />
+                    </svg>
+                  </div>
+                  <div class="cardSub">
+                    Track balances, repayments and monthly bills for a community
+                    of 40+ borrowers.
+                  </div>
+                  <span class="cardTag"
+                    >Next.js · React · TypeScript · Supabase</span
+                  ></a
+                ><a class="slide" href="#northstar" hidden
+                  ><div class="cardTitle">
+                    Northstar — Campus Space Management
+                    <svg class="icon" aria-hidden="true">
+                      <use href="assets/icons.svg#arrow-up-right" />
+                    </svg>
+                  </div>
+                  <div class="cardSub">
+                    Find available classrooms and labs, check schedules and
+                    prevent conflicting reservations.
+                  </div>
+                  <span class="cardTag"
+                    >JavaScript · React · PostgreSQL · Supabase</span
+                  ></a
                 >
               </div>
             </div>
-            <div class="preview">
+            <div class="statsRow">
+              <div class="stat">
+                <div class="statNum">3+</div>
+                <div class="statLabel">Apps Shipped</div>
+              </div>
+              <div class="stat">
+                <div class="statNum">40+</div>
+                <div class="statLabel">Active Users</div>
+              </div>
+              <div class="stat">
+                <div class="statNum">₹10M+</div>
+                <div class="statLabel">Loans Tracked</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="stack">
+          <span><img src="assets/tech/javascript.svg" alt="" />JavaScript</span
+          ><span><img src="assets/tech/typescript.svg" alt="" />TypeScript</span
+          ><span><img src="assets/tech/react.svg" alt="" />React</span
+          ><span><img src="assets/tech/nextjs.svg" alt="" />Next.js</span
+          ><span><img src="assets/tech/nodejs.svg" alt="" />Node.js</span
+          ><span><img src="assets/tech/express.svg" alt="" />Express</span
+          ><span><img src="assets/tech/postgresql.svg" alt="" />PostgreSQL</span
+          ><span><img src="assets/tech/supabase.svg" alt="" />Supabase</span
+          ><span><img src="assets/tech/tailwindcss.svg" alt="" />Tailwind</span
+          ><span><img src="assets/tech/git.svg" alt="" />Git</span>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="projSection">
+        <div class="inner">
+          <div class="secWrap reveal">
+            <p class="eyebrow">What I've Built</p>
+            <h2 class="secTitle">Featured <em>Projects</em></h2>
+            <div class="rule"></div>
+          </div>
+          <div class="projGrid">
+            <article class="projCard reveal" id="faultline">
               <div class="sim product">
                 <div class="toolbar">
                   <b
@@ -271,7 +304,7 @@
                       <path id="area" fill="url(#wash)" />
                       <path
                         id="series"
-                        stroke="#ab91ff"
+                        stroke="#f1be70"
                         stroke-width="2.5"
                         fill="none"
                         stroke-linejoin="round"
@@ -285,70 +318,60 @@
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-          <div class="notes">
-            <h4>
-              <svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#workflow" />
-              </svg>
-              Engineering decisions
-            </h4>
-            <div>
-              <strong>Reproduce the failure</strong>
-              <p>
-                I used seeded randomness so two runs can hit the same failures.
-                Changing a retry policy is easier to evaluate when the inputs
-                stay fixed.
+              <div class="projMeta">Aug 2026 – Sep 2026</div>
+              <h3 class="projTitle">FaultLine — API Failure Simulation</h3>
+              <p class="projDesc">
+                Built to simulate unreliable API behavior in a controlled
+                environment, allowing developers to reproduce failures, inspect
+                request execution, and test how applications respond to errors,
+                degraded services, and recovery scenarios.
               </p>
-            </div>
-            <div>
-              <strong>Keep every attempt</strong>
-              <p>
-                I stored each response separately. A final 200 can hide an
-                earlier 401 and 429, so the inspector shows the whole recovery
-                sequence.
-              </p>
-            </div>
-          </div>
-        </article>
-        <article id="vizhuthugal">
-          <div class="stage">
-            <div class="brief">
-              <span class="eyebrow">02 / Community finance</span>
-              <h3>Vizhuthugal</h3>
-              <p>
-                A lending app for <strong>40+ active borrowers</strong>. I
-                replaced spreadsheet reconciliation with a shared dashboard for
-                installments, extra payments and monthly bills.
-              </p>
-              <ul class="tags">
-                <li>Next.js</li>
-                <li>React</li>
-                <li>TypeScript</li>
-                <li>Supabase</li>
-              </ul>
-              <div class="actions">
-                <a
-                  class="btn dark"
-                  href="https://vizhuthugal-sangam.vercel.app/"
-                  >Live app
-                  <svg class="icon" aria-hidden="true">
-                    <use href="assets/icons.svg#arrow-up-right" /></svg></a
-                ><a
-                  class="btn outline"
-                  href="https://github.com/Rajeshwarantask/Loan-Management-System"
-                  ><img
-                    width="17"
-                    height="17"
-                    alt=""
-                    src="assets/tech/github.svg"
-                  />
-                  Source code</a
-                >
+              <div class="tags">
+                <span class="tag">TypeScript</span><span class="tag">React</span
+                ><span class="tag">Node.js</span><span class="tag">Express</span
+                ><span class="tag">PostgreSQL</span>
               </div>
-            </div>
-            <div class="preview">
+              <details>
+                <summary>Engineering details</summary>
+                <ul class="projPoints">
+                  <li>
+                    Engineered a programmable request interception engine
+                    matching method, path, headers, query parameters, and
+                    request body
+                  </li>
+                  <li>
+                    Implemented 15 failure conditions covering HTTP errors,
+                    timeouts, latency, connection failures, and malformed
+                    responses.
+                  </li>
+                  <li>
+                    Developed deterministic resilience workflows with seeded
+                    probability, replay, and multi-step failure/recovery
+                    attempts
+                  </li>
+                </ul>
+              </details>
+              <div class="links">
+                <a
+                  class="projLink"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://github.com/Rajeshwarantask/API-Failure-Simulator"
+                  >View code
+                  <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons.svg#code-xml" /></svg></a
+                ><a
+                  class="projLink"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://faultline-pi.vercel.app/"
+                  >Live project
+                  <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons.svg#arrow-up-right" /></svg
+                ></a>
+              </div>
+            </article>
+            <article class="projCard reveal" id="vizhuthugal">
               <div class="ledger product">
                 <div class="toolbar">
                   <b
@@ -384,71 +407,119 @@
                   </p>
                 </div>
               </div>
-            </div>
-          </div>
-          <div class="notes">
-            <h4>
-              <svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#workflow" />
-              </svg>
-              Engineering decisions
-            </h4>
-            <div>
-              <strong>Separate payment types</strong>
-              <p>
-                Extra principal changes the loan balance. I tracked it
-                separately so administrators can still see whether the regular
-                installment was paid.
+              <div class="projMeta">Jan 2026 – Mar 2026</div>
+              <h3 class="projTitle">Vizhuthugal — Community Loan Management</h3>
+              <p class="projDesc">
+                Built to replace manual loan bookkeeping with a centralized
+                digital platform, helping a community of 40+ borrowers track
+                loans, repayments, and outstanding balances accurately
               </p>
-            </div>
-            <div>
-              <strong>Design for two audiences</strong>
-              <p>
-                Members need their own statements. Administrators need the full
-                collection report. I used role-specific views and Supabase
-                row-level security to separate access.
-              </p>
-            </div>
-          </div>
-        </article>
-        <article id="northstar">
-          <div class="stage">
-            <div class="brief">
-              <span class="eyebrow">03 / Campus operations</span>
-              <h3>Northstar</h3>
-              <p>
-                A classroom finder and booking system. I built availability
-                checks across <strong>eight academic periods</strong> so
-                students can find a room by capacity and equipment before
-                walking across campus.
-              </p>
-              <ul class="tags">
-                <li>JavaScript</li>
-                <li>React</li>
-                <li>Supabase</li>
-                <li>PostgreSQL</li>
-              </ul>
-              <div class="actions">
-                <a
-                  class="btn dark"
-                  href="https://classroom-web-app-qv.vercel.app/"
-                  >Live app
-                  <svg class="icon" aria-hidden="true">
-                    <use href="assets/icons.svg#arrow-up-right" /></svg></a
-                ><a
-                  class="btn outline"
-                  href="https://github.com/Rajeshwarantask/Campus-Space-Management-App"
-                  ><img
-                    width="17"
-                    height="17"
-                    alt=""
-                    src="assets/tech/github.svg"
-                  />
-                  Source code</a
-                >
+              <div class="tags">
+                <span class="tag">Next.js</span><span class="tag">React</span
+                ><span class="tag">TypeScript</span
+                ><span class="tag">Supabase</span>
               </div>
-            </div>
-            <div class="preview">
+              <details>
+                <summary>Engineering details</summary>
+                <ul class="projPoints">
+                  <li>
+                    Architected a centralized admin dashboard displaying
+                    real-time EMI collection status, pending payments, top-up
+                    loan tracking, additional principal payments.
+                  </li>
+                  <li>
+                    Multi-tier balance recovery mechanism for incomplete
+                    historical records
+                  </li>
+                  <li>
+                    Financial engine that carries forward unpaid payments across
+                    billing periods
+                  </li>
+                  <li>
+                    Responsive admin dashboard tracking disbursements, EMI
+                    progress, and repayment status
+                  </li>
+                </ul>
+              </details>
+              <details>
+                <summary>Client testimonials (3)</summary>
+                <div class="testiList">
+                  <div class="testiItem">
+                    <div class="testiinfo">
+                      <span class="testiQuoteIcon"
+                        ><svg class="icon" aria-hidden="true">
+                          <use href="assets/icons.svg#user" /></svg
+                      ></span>
+                      <span class="testiName">Parthiban</span>
+                      <span class="testiRole">Treasurer</span>
+                      <span class="ratings">⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <div class="testiTitle">Finally, no more notebooks</div>
+                    <p class="testiText">
+                      Track member payments, monitor balances and generate
+                      reports—all from a single, clean dashboard . Nomore
+                      notebooks, just organized records at your fingertips.
+                    </p>
+                  </div>
+                  <div class="testiItem">
+                    <div class="testiinfo">
+                      <span class="testiQuoteIcon"
+                        ><svg class="icon" aria-hidden="true">
+                          <use href="assets/icons.svg#user" /></svg
+                      ></span>
+                      <span class="testiName">Mohan</span>
+                      <span class="testiRole">Client</span>
+                      <span class="ratings">⭐⭐⭐⭐</span>
+                    </div>
+                    <div class="testiTitle">Helps to track my loan data</div>
+                    <p class="testiText">
+                      Checking my dues takes just a few seconds now. It's
+                      <span class="highlight-word">easier</span> than keeping
+                      track manually or asking for updates.
+                    </p>
+                  </div>
+                  <div class="testiItem">
+                    <div class="testiinfo">
+                      <span class="testiQuoteIcon"
+                        ><svg class="icon" aria-hidden="true">
+                          <use href="assets/icons.svg#user" /></svg
+                      ></span>
+                      <span class="testiName">Sudeshwaran</span>
+                      <span class="testiRole">Client</span>
+                      <span class="ratings">⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <div class="testiTitle">
+                      Much <span class="highlight-word">easier</span> to check
+                      my balance
+                    </div>
+                    <p class="testiText">
+                      I used to have to ask around to know what I still owed.
+                      Now I just log in and it's right there.
+                    </p>
+                  </div>
+                </div>
+              </details>
+              <div class="links">
+                <a
+                  class="projLink"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://github.com/Rajeshwarantask/Loan-Management-System"
+                  >View code
+                  <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons.svg#code-xml" /></svg></a
+                ><a
+                  class="projLink"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://vizhuthugal-sangam.vercel.app/"
+                  >Live project
+                  <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons.svg#arrow-up-right" /></svg
+                ></a>
+              </div>
+            </article>
+            <article class="projCard reveal" id="northstar">
               <div class="schedule product">
                 <div class="toolbar">
                   <b
@@ -469,229 +540,474 @@
                   <output id="rooms" for="projector"></output>
                 </div>
               </div>
-            </div>
-          </div>
-          <div class="notes">
-            <h4>
-              <svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#workflow" />
-              </svg>
-              Engineering decisions
-            </h4>
-            <div>
-              <strong>Check the whole interval</strong>
-              <p>
-                I compared requested times with classes, closures and
-                reservations. A booking that ends at 10:00 leaves the room free
-                for one that starts at 10:00.
+              <div class="projMeta">Jan 2025 – Jul 2025</div>
+              <h3 class="projTitle">Northstar — Campus Space Management</h3>
+              <p class="projDesc">
+                A campus resource management platform that uses institutional
+                timetable data to help students and faculty discover available
+                classrooms, labs and academic schedules, while supporting
+                resource booking and conflict-aware planning.
               </p>
-            </div>
-            <div>
-              <strong>Prevent double bookings</strong>
-              <p>
-                Two people can see the same free slot. A PostgreSQL exclusion
-                constraint rejects overlapping reservations even when both
-                bookings arrive together.
-              </p>
-            </div>
-          </div>
-        </article>
-      </section>
-      <section id="skills" class="chapter">
-        <h2>Technical skills</h2>
-        <div class="skills">
-          <div>
-            <h3>
-              <svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#braces" />
-              </svg>
-              Languages
-            </h3>
-            <p>TypeScript, JavaScript, C++, Python, C</p>
-          </div>
-          <div>
-            <h3>
-              <svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#panels-top-left" />
-              </svg>
-              Frontend
-            </h3>
-            <p>React, Next.js, Redux, HTML, CSS, Tailwind CSS</p>
-          </div>
-          <div>
-            <h3>
-              <svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#server" />
-              </svg>
-              Backend &amp; APIs
-            </h3>
-            <p>Node.js, Express, REST APIs, OpenAPI, Zod</p>
-          </div>
-          <div>
-            <h3>
-              <svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#database" />
-              </svg>
-              Data
-            </h3>
-            <p>PostgreSQL, MongoDB, MySQL, Supabase, Drizzle ORM</p>
-          </div>
-          <div>
-            <h3>
-              <svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#git-branch" />
-              </svg>
-              Workflow
-            </h3>
-            <p>Git, GitHub Actions, Postman, Vercel, CI/CD</p>
-          </div>
-          <div>
-            <h3>
-              <svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#layers" />
-              </svg>
-              Foundations
-            </h3>
-            <p>Data structures, algorithms, object-oriented programming</p>
+              <div class="tags">
+                <span class="tag">JavaScript</span><span class="tag">React</span
+                ><span class="tag">PostgreSQL</span
+                ><span class="tag">Supabase</span>
+              </div>
+              <details>
+                <summary>Engineering details</summary>
+                <ul class="projPoints">
+                  <li>
+                    Built a shared timetable-driven engine to determine
+                    availability across classrooms, labs, faculty and student
+                    sections.
+                  </li>
+                  <li>
+                    Implemented resource discovery, detailed room lookup and
+                    classroom/lab reservations with availability and operational
+                    checks.
+                  </li>
+                  <li>
+                    Developed conflict-aware resource planning with alternative
+                    suggestions, alongside dashboards for academic schedules,
+                    reservations and room status.
+                  </li>
+                </ul>
+              </details>
+              <div class="links">
+                <a
+                  class="projLink"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://github.com/Rajeshwarantask/Campus-Space-Management-App"
+                  >View code
+                  <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons.svg#code-xml" /></svg></a
+                ><a
+                  class="projLink"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://classroom-web-app-qv.vercel.app/"
+                  >Live project
+                  <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons.svg#arrow-up-right" /></svg
+                ></a>
+              </div>
+            </article>
           </div>
         </div>
       </section>
-      <section id="experience" class="chapter journey">
-        <div>
-          <h2>Project experience</h2>
-          <ol class="timeline">
-            <li>
-              <time>Aug – Sep 2026</time>
-              <div>
-                <h3>
-                  <a href="#faultline"
-                    >FaultLine
-                    <svg class="icon" aria-hidden="true">
-                      <use href="assets/icons.svg#arrow-up-right" /></svg
-                  ></a>
-                </h3>
-                <p>
-                  Built a request proxy, a recovery workflow engine and a replay
-                  inspector for debugging API failures.
-                </p>
+      <section id="skills" class="skillsSection">
+        <div class="inner">
+          <div class="secWrap reveal">
+            <p class="eyebrow">What I Work With</p>
+            <h2 class="secTitle">Skills &amp; <em>Tools</em></h2>
+            <div class="rule"></div>
+          </div>
+          <div class="skillsLayout">
+            <div class="skillsIntro reveal">
+              <p>
+                Through my projects, I've worked on
+                <strong>turning requirements into working applications</strong>,
+                designing <strong>feature workflows</strong>, implementing
+                business logic, and connecting different parts of an application
+                into a complete system.
+              </p>
+              <p>
+                I value <strong>understanding the underlying logic</strong>,
+                debugging edge cases, and
+                <strong
+                  >building solutions that remain practical to use and
+                  maintain.</strong
+                >
+              </p>
+            </div>
+            <div class="skillsGrid">
+              <div class="sg reveal">
+                <div class="sgHead">
+                  <span class="sgIcon"
+                    ><svg class="icon" aria-hidden="true">
+                      <use href="assets/icons.svg#braces" /></svg></span
+                  ><span class="sgName">Languages</span>
+                </div>
+                <div class="sgTags">
+                  <span class="sgTag">TypeScript</span
+                  ><span class="sgTag">JavaScript</span
+                  ><span class="sgTag">C++</span
+                  ><span class="sgTag">Python</span><span class="sgTag">C</span>
+                </div>
               </div>
-            </li>
-            <li>
-              <time>Jan – Mar 2026</time>
-              <div>
-                <h3>
-                  <a href="#vizhuthugal"
-                    >Vizhuthugal
-                    <svg class="icon" aria-hidden="true">
-                      <use href="assets/icons.svg#arrow-up-right" /></svg
-                  ></a>
-                </h3>
-                <p>
-                  Automated billing for a community lending group, saving an
-                  estimated three hours of financial review per week.
-                </p>
+              <div class="sg reveal">
+                <div class="sgHead">
+                  <span class="sgIcon"
+                    ><svg class="icon" aria-hidden="true">
+                      <use href="assets/icons.svg#code-xml" /></svg></span
+                  ><span class="sgName">Web Development</span>
+                </div>
+                <div class="sgTags">
+                  <span class="sgTag">React</span><span class="sgTag">Node</span
+                  ><span class="sgTag">Express</span
+                  ><span class="sgTag">HTML</span><span class="sgTag">CSS</span
+                  ><span class="sgTag">REST APIs</span>
+                </div>
               </div>
-            </li>
-            <li>
-              <time>Jun – Jul 2025</time>
-              <div>
-                <h3>
-                  <a href="#northstar"
-                    >Campus availability
-                    <svg class="icon" aria-hidden="true">
-                      <use href="assets/icons.svg#arrow-up-right" /></svg
-                  ></a>
-                </h3>
-                <p>
-                  Replaced repeated timetable scans with set lookups to suggest
-                  alternative rooms and find available faculty.
-                </p>
+              <div class="sg reveal">
+                <div class="sgHead">
+                  <span class="sgIcon"
+                    ><svg class="icon" aria-hidden="true">
+                      <use href="assets/icons.svg#database" /></svg></span
+                  ><span class="sgName">Databases</span>
+                </div>
+                <div class="sgTags">
+                  <span class="sgTag">MongoDB</span
+                  ><span class="sgTag">PostgreSQL</span
+                  ><span class="sgTag">MySQL</span>
+                </div>
               </div>
-            </li>
-          </ol>
+              <div class="sg reveal">
+                <div class="sgHead">
+                  <span class="sgIcon"
+                    ><svg class="icon" aria-hidden="true">
+                      <use href="assets/icons.svg#workflow" /></svg></span
+                  ><span class="sgName">Tools</span>
+                </div>
+                <div class="sgTags">
+                  <span class="sgTag">Git</span><span class="sgTag">GitHub</span
+                  ><span class="sgTag">Postman</span
+                  ><span class="sgTag">Jira</span
+                  ><span class="sgTag">Docker</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <aside>
-          <h2>Education</h2>
-          <h3>
-            <svg class="icon" aria-hidden="true">
-              <use href="assets/icons.svg#graduation-cap" />
-            </svg>
-            B.Tech in Information Technology
-          </h3>
-          <p>SRM Institute of Science and Technology, Chennai</p>
-          <b>2022 – 2026 · 9.25 / 10 CGPA</b>
-          <h3>Selected credentials</h3>
-          <a
-            href="https://www.coursera.org/account/accomplishments/verify/P2EX7ZB5UPYL"
-            >Meta · Front-End Developer
-            <svg class="icon" aria-hidden="true">
-              <use href="assets/icons.svg#arrow-up-right" /></svg
-          ></a>
-          <a
-            href="https://drive.google.com/file/d/1FGPUs6p7DbX7kLdzdC8eUA3oPLRu9Alp/view"
-            >NPTEL · Big Data Computing
-            <svg class="icon" aria-hidden="true">
-              <use href="assets/icons.svg#arrow-up-right" /></svg
-          ></a>
-          <a
-            href="https://www.credly.com/badges/a532acb0-d402-4e35-a0b7-ded105b382a3"
-            >IBM · Craft Precise Prompts for AI Models
-            <svg class="icon" aria-hidden="true">
-              <use href="assets/icons.svg#arrow-up-right" /></svg
-          ></a>
-        </aside>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="expSection">
+        <div class="inner">
+          <div class="secWrap reveal">
+            <p class="eyebrow">Where I've Worked</p>
+            <h2 class="secTitle">Working <em>Experience</em></h2>
+            <div class="rule"></div>
+          </div>
+          <div class="expStack">
+            <div class="expCard reveal">
+              <div class="expInner">
+                <div class="expIndex">01</div>
+                <div>
+                  <div class="expHead">
+                    <span class="company">Freelance Projects</span>
+                    <span class="badge">Remote</span>
+                  </div>
+                  <div class="role">
+                    Software Engineer · Oct 2025 – Mar 2026
+                  </div>
+                  <ul class="points">
+                    <li class="point">
+                      Developed a web-based loan management application to
+                      replace manual record-keeping, centralizing member
+                      records, loan details, repayment tracking, and outstanding
+                      balances.
+                    </li>
+                    <li class="point">
+                      Implemented role-based access and backend validation to
+                      manage financial operations and maintain consistency
+                      across application workflows. Built an administrative
+                      dashboard to monitor repayment activity, pending
+                      collections, and member account details.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CERTIFICATIONS -->
+      <section id="certifications" class="certSection">
+        <div class="inner">
+          <div class="secWrap reveal">
+            <p class="eyebrow">Continued Learning</p>
+            <h2 class="secTitle">Certifications</h2>
+            <div class="rule"></div>
+          </div>
+          <div class="certGrid">
+            <div class="certCard reveal">
+              <div class="certIcon">AI</div>
+              <div class="certTitle">Craft Precise Prompts for AI Models</div>
+              <div class="certIssuer">IBM</div>
+              <div class="certDate">July 2026</div>
+              <a
+                class="certLink"
+                href="https://www.credly.com/badges/a532acb0-d402-4e35-a0b7-ded105b382a3"
+                target="_blank"
+                rel="noopener"
+                >View credential
+                <svg class="icon" aria-hidden="true">
+                  <use href="assets/icons.svg#arrow-up-right" /></svg
+              ></a>
+            </div>
+            <div class="certCard reveal">
+              <div class="certIcon">JS</div>
+              <div class="certTitle">Meta Programming with JavaScript</div>
+              <div class="certIssuer">Meta</div>
+              <div class="certDate">April 2025</div>
+              <a
+                class="certLink"
+                href="https://www.coursera.org/account/accomplishments/certificate/IFII3U1X45NP"
+                target="_blank"
+                rel="noopener"
+                >View credential
+                <svg class="icon" aria-hidden="true">
+                  <use href="assets/icons.svg#arrow-up-right" /></svg
+              ></a>
+            </div>
+            <div class="certCard reveal">
+              <div class="certIcon">
+                <svg class="icon" aria-hidden="true">
+                  <use href="assets/icons.svg#database" />
+                </svg>
+              </div>
+              <div class="certTitle">Big Data Computing — Elite + Silver</div>
+              <div class="certIssuer">NPTEL</div>
+              <div class="certDate">September 2024</div>
+              <a
+                class="certLink"
+                href="https://drive.google.com/file/d/1FGPUs6p7DbX7kLdzdC8eUA3oPLRu9Alp/view"
+                target="_blank"
+                rel="noopener"
+                >View credential
+                <svg class="icon" aria-hidden="true">
+                  <use href="assets/icons.svg#arrow-up-right" /></svg
+              ></a>
+            </div>
+            <div class="certCard reveal">
+              <div class="certIcon">Py</div>
+              <div class="certTitle">Python Essentials</div>
+              <div class="certIssuer">Cisco</div>
+              <div class="certDate">July 2023</div>
+              <a
+                class="certLink"
+                href="https://www.credly.com/badges/f05954be-3ed8-4f43-8169-be0a3b0285b6"
+                target="_blank"
+                rel="noopener"
+                >View credential
+                <svg class="icon" aria-hidden="true">
+                  <use href="assets/icons.svg#arrow-up-right" /></svg
+              ></a>
+            </div>
+          </div>
+
+          <div class="cta reveal">
+            <div class="ctaCard">
+              <div class="ctaLeft">
+                <div class="ctaTitle">
+                  Built with curiosity. Driven by problem-solving.
+                </div>
+                <div class="ctaDesc">
+                  I enjoy taking ideas beyond the planning stage — understanding
+                  the details, working through technical challenges, and turning
+                  them into software people can actually use. I'm looking
+                  forward to taking on bigger problems, learning from
+                  experienced engineers, and contributing to products that make
+                  a difference.
+                </div>
+                <div class="ctaMeta">
+                  <span class="ctaBadge">Always Learning</span>
+                  <span class="ctaBadge">Building with Purpose</span>
+                </div>
+              </div>
+              <div class="ctaRight">
+                <a href="#contact" class="ctaBtn">Let's Connect</a>
+                <a href="Rajeshwaran_Resume.pdf" download class="ctaBtnOutline"
+                  >My Resume</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="contactSection">
+        <div class="inner">
+          <div class="secWrap reveal">
+            <p class="eyebrow">Get In Touch</p>
+            <h2 class="secTitle">Let's <em>Talk</em></h2>
+            <div class="rule"></div>
+          </div>
+          <div class="contactGrid">
+            <div class="left reveal">
+              <div class="contactHeading">
+                Let's build something worth shipping.
+              </div>
+              <p class="contactDesc">
+                Whether it's a <strong>full-stack build</strong>, a dashboard
+                that needs to hold up under messy real data, or a freelance
+                project — I'd like to hear about it.
+              </p>
+              <div class="cItems">
+                <div class="cItem">
+                  <div class="cIc">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="assets/icons.svg#phone" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="cLabel">Phone</span
+                    ><a class="cValue" href="tel:+919025294435"
+                      >+91 9025294435</a
+                    >
+                  </div>
+                </div>
+                <div class="cItem">
+                  <div class="cIc">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="assets/icons.svg#mail" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="cLabel">Email</span
+                    ><a
+                      class="cValue"
+                      href="mailto:rajeshwaran9585rajesh@gmail.com"
+                      >rajeshwaran9585rajesh@gmail.com</a
+                    >
+                  </div>
+                </div>
+                <div class="cItem">
+                  <div class="cIc">
+                    <img class="brand" alt="" src="assets/tech/linkedin.svg" />
+                  </div>
+                  <div>
+                    <span class="cLabel">LinkedIn</span
+                    ><a
+                      class="cValue"
+                      href="https://linkedin.com/in/rajeshwaran1"
+                      target="_blank"
+                      rel="noopener"
+                      >linkedin.com/in/rajeshwaran1</a
+                    >
+                  </div>
+                </div>
+                <div class="cItem">
+                  <div class="cIc">
+                    <img class="brand" alt="" src="assets/tech/github.svg" />
+                  </div>
+                  <div>
+                    <span class="cLabel">GitHub</span
+                    ><a
+                      class="cValue"
+                      href="https://github.com/Rajeshwarantask"
+                      target="_blank"
+                      rel="noopener"
+                      >github.com/Rajeshwarantask</a
+                    >
+                  </div>
+                </div>
+                <div class="cItem">
+                  <div class="cIc">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="assets/icons.svg#map-pin" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="cLabel">location</span
+                    ><span class="cValue">Chennai, Tamil Nadu</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="right reveal">
+              <form class="form" id="contactForm">
+                <div class="templates">
+                  Start with <button type="button">Job opportunity</button
+                  ><button type="button">Project inquiry</button>
+                </div>
+                <div class="formRow">
+                  <div class="formGroup">
+                    <label class="label" for="name">Your Name *</label>
+                    <input
+                      class="input"
+                      id="name"
+                      name="name"
+                      type="text"
+                      required
+                    />
+                  </div>
+                  <div class="formGroup">
+                    <label class="label" for="email">Your Email *</label>
+                    <input
+                      class="input"
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="formGroup">
+                  <label class="label" for="subject">Subject *</label>
+                  <p class="fieldHint">
+                    Press Ctrl + Enter to insert a suggested Subject.
+                  </p>
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    class="input"
+                    placeholder="Regarding a Software Developer Opportunity"
+                    required
+                  />
+                </div>
+                <div class="formGroup">
+                  <label class="label" for="message">Message *</label>
+                  <p class="fieldHint">
+                    Press Ctrl + Enter to insert a suggested message.
+                  </p>
+                  <textarea
+                    id="message"
+                    name="message"
+                    class="input"
+                    placeholder="Hi Rajeshwaran, I came across your portfolio and was impressed by your background and work. I'm reaching out regarding....."
+                    rows="5"
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="submitBtn">
+                  Open email draft
+                  <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons.svg#mail" />
+                  </svg>
+                </button>
+                <p class="fnote">
+                  Opens your email client with this message pre-filled.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
-    <footer id="contact">
-      <div class="wrap">
-        <div>
-          <h2>Get in touch</h2>
-          <p>
-            I’m looking for software engineering and full-stack development
-            roles. Have an opening or a question about a project?
-          </p>
-        </div>
-        <div class="contact-actions">
-          <a class="email" href="mailto:rajeshwaran9585rajesh@gmail.com"
-            >rajeshwaran9585rajesh@gmail.com
-            <svg class="icon" aria-hidden="true">
-              <use href="assets/icons.svg#arrow-up-right" /></svg
-          ></a>
-          <div class="actions">
-            <a
-              class="btn primary"
-              href="mailto:rajeshwaran9585rajesh@gmail.com?subject=Software%20engineering%20opportunity&amp;body=Hi%20Rajeshwaran%2C%0A%0AI%27d%20like%20to%20discuss%20a%20role%20at%20"
-              ><svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#mail" />
-              </svg>
-              Discuss a role</a
-            >
-            <button class="btn outline" id="copy" aria-live="polite">
-              <svg class="icon" aria-hidden="true">
-                <use href="assets/icons.svg#copy" />
-              </svg>
-              Copy email
-            </button>
-          </div>
-        </div>
-        <div class="bottom">
-          <a href="https://github.com/Rajeshwarantask"
-            >GitHub
-            <svg class="icon" aria-hidden="true">
-              <use href="assets/icons.svg#arrow-up-right" /></svg></a
-          ><a href="https://linkedin.com/in/rajeshwaran1"
-            >LinkedIn
-            <svg class="icon" aria-hidden="true">
-              <use href="assets/icons.svg#arrow-up-right" /></svg></a
-          ><a href="Rajeshwaran_Resume.pdf"
-            >Résumé
-            <svg class="icon" aria-hidden="true">
-              <use href="assets/icons.svg#arrow-up-right" /></svg></a
-          ><a href="#top"
-            >Top
-            <svg class="icon" aria-hidden="true">
-              <use href="assets/icons.svg#arrow-up" /></svg
-          ></a>
+    <footer class="footer">
+      <div class="inner">
+        <div class="footerLogo">RM</div>
+        <div class="copy">© 2026 Rajeshwaran M. Chennai, India.</div>
+        <div class="footerLinks">
+          <a
+            href="https://linkedin.com/in/rajeshwaran1"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          >
+          <a
+            href="https://github.com/Rajeshwarantask"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+          <a href="mailto:rajeshwaran9585rajesh@gmail.com">Email</a>
         </div>
       </div>
     </footer>

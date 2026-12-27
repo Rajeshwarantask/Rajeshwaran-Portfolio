@@ -1,48 +1,106 @@
-const projects = document.querySelector("#projects");
-const links = [...projects.querySelectorAll("nav a")];
-const articles = [...projects.querySelectorAll("article")];
-
-// Keep each case study addressable from the timeline, browser history and shared URLs.
-function selectProject(hash) {
-  const current =
-    articles.find((article) => "#" + article.id === hash) || articles[0];
-  articles.forEach((article) => (article.hidden = article !== current));
-  links.forEach((link) => {
-    if (link.hash === "#" + current.id)
-      link.setAttribute("aria-current", "true");
-    else link.removeAttribute("aria-current");
-  });
-}
-function syncLocation() {
-  if (articles.some((article) => "#" + article.id === location.hash)) {
-    selectProject(location.hash);
-    projects.scrollIntoView({ behavior: "instant" });
-  } else if (
-    !location.hash ||
-    location.hash === "#projects" ||
-    location.hash === "#top"
-  ) {
-    selectProject("#faultline");
-  }
-}
-
-selectProject(location.hash);
-window.addEventListener("hashchange", syncLocation);
-// The browser applies its fragment scroll after load. Keep the switcher visible.
-window.addEventListener("load", () => requestAnimationFrame(syncLocation), {
-  once: true,
-});
-links.forEach((link) =>
-  link.addEventListener("click", (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-      return;
-    event.preventDefault();
-    if (link.hash !== location.hash) history.pushState(null, "", link.hash);
-    selectProject(link.hash);
-    if (projects.getBoundingClientRect().top > 80) projects.scrollIntoView();
-  }),
+// Navbar scroll state
+const navbar = document.getElementById("navbar");
+window.addEventListener(
+  "scroll",
+  () => {
+    navbar.classList.toggle("scrolled", window.scrollY > 10);
+  },
+  { passive: true },
 );
 
+// Mobile nav toggle
+const hamburger = document.getElementById("hamburger");
+const mobileNav = document.getElementById("mobileNav");
+
+// Active nav link on scroll
+const sections = document.querySelectorAll("section[id]");
+const navLinkEls = document.querySelectorAll(".navLink");
+window.addEventListener(
+  "scroll",
+  () => {
+    let current = "";
+    sections.forEach((s) => {
+      const rect = s.getBoundingClientRect();
+      if (rect.top <= 120 && rect.bottom >= 120) current = s.id;
+    });
+    navLinkEls.forEach((l) =>
+      l.classList.toggle("active", l.getAttribute("href") === "#" + current),
+    );
+  },
+  { passive: true },
+);
+
+// Suggested subject and message insertion
+const subjectField = document.getElementById("subject");
+const messageField = document.getElementById("message");
+
+function insertSuggestion(field, getSuggestion) {
+  field.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !this.value.trim()) {
+      e.preventDefault();
+      this.value = getSuggestion();
+      this.setSelectionRange(this.value.length, this.value.length);
+      this.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  });
+}
+
+const suggestions = [
+  [
+    "Software developer opportunity",
+    "Hi Rajeshwaran,\n\nI’d like to discuss a software engineering role on our team. Are you available for a call this week?",
+  ],
+  [
+    "Project inquiry",
+    "Hi Rajeshwaran,\n\nI’d like to talk about a project and learn more about your availability.",
+  ],
+];
+insertSuggestion(subjectField, () => suggestions[0][0]);
+insertSuggestion(messageField, () => suggestions[0][1]);
+document.querySelectorAll(".templates button").forEach(
+  (button, i) =>
+    (button.onclick = () => {
+      if (
+        [subjectField, messageField].some(
+          (field, k) =>
+            field.value.trim() &&
+            !suggestions.some((pair) => pair[k] === field.value),
+        ) &&
+        !confirm("Replace your subject and message with this template?")
+      )
+        return;
+      [subjectField.value, messageField.value] = suggestions[i];
+      messageField.focus();
+    }),
+);
+// Contact form submission
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const subject = document.getElementById("subject").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  if (!name || !email || !subject || !message) {
+    alert("Please fill in all required fields.");
+    return;
+  }
+
+  const recipient = "rajeshwaran9585rajesh@gmail.com";
+
+  const emailBody = `${message}
+
+Regards,
+${name}
+Email: ${email}`;
+
+  const mailtoLink = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+
+  window.location.href = mailtoLink;
+});
 // Replay the same 30 sample orders, adding one successful retry to each 503.
 // The chart shows end-to-end latency per order, including the retry.
 const baseline = [
@@ -164,19 +222,65 @@ for (let period = 1; period <= 8; period++) {
 projector.addEventListener("change", findRooms);
 findRooms();
 
-const copy = document.querySelector("#copy");
-const email = document.querySelector(".email");
-const original = [...copy.childNodes];
-let reset;
-copy.addEventListener("click", async () => {
-  clearTimeout(reset);
-  try {
-    await navigator.clipboard.writeText(email.textContent.trim());
-    copy.textContent = "Email copied";
-  } catch {
-    const selection = window.getSelection();
-    selection.selectAllChildren(email);
-    copy.textContent = "Select and copy";
-  }
-  reset = setTimeout(() => copy.replaceChildren(...original), 2500);
+function menu(open) {
+  hamburger.setAttribute("aria-expanded", open);
+  hamburger.classList.toggle("open", open);
+  mobileNav.classList.toggle("open", open);
+  mobileNav.inert = !open;
+}
+hamburger.onclick = () => menu(mobileNav.inert);
+document.addEventListener("click", (event) => {
+  if (!hamburger.contains(event.target)) menu(false);
 });
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !mobileNav.inert) {
+    menu(false);
+    hamburger.focus();
+  }
+});
+matchMedia("(max-width:900px)").onchange = () => menu(false);
+const theme = document.querySelector("#theme");
+function night(on) {
+  document.documentElement.classList.toggle("dark", on);
+  theme.setAttribute("aria-pressed", on);
+}
+try {
+  night(localStorage.getItem("night") === "true");
+} catch {}
+theme.onclick = () => {
+  night(!document.documentElement.classList.contains("dark"));
+  try {
+    localStorage.setItem("night", theme.getAttribute("aria-pressed"));
+  } catch {}
+};
+const slides = [...document.querySelectorAll(".slide")];
+let current = 0;
+document.querySelectorAll(".selector button").forEach(
+  (button, i) =>
+    (button.onclick = () => {
+      current = (current + (i ? 1 : -1) + slides.length) % slides.length;
+      slides.forEach((slide, index) => (slide.hidden = index !== current));
+      document.querySelector("#count").textContent =
+        current + 1 + " / " + slides.length;
+    }),
+);
+if (
+  !matchMedia("(prefers-reduced-motion:reduce)").matches &&
+  "IntersectionObserver" in window
+) {
+  const observer = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove("pending");
+          observer.unobserve(entry.target);
+        }
+      }),
+    { rootMargin: "80px" },
+  );
+  document.querySelectorAll(".reveal").forEach((el) => {
+    el.classList.add("pending");
+    observer.observe(el);
+  });
+}
+window.dispatchEvent(new Event("scroll"));
