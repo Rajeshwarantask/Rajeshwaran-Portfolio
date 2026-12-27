@@ -55,8 +55,6 @@ button{font-family:inherit; cursor:pointer;}
 .navLink::after{content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px; background:var(--gold); transition:width .25s;}
 .navLink:hover, .navLink.active{color:var(--gold);}
 .navLink:hover::after, .navLink.active::after{width:100%;}
-.hireBtn{background:var(--gold); color:#fff; padding:.5rem 1.4rem; border-radius:6px; font-size:.78rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; transition:all .25s; white-space:nowrap; flex-shrink:0; border:none; display:inline-block;}
-.hireBtn:hover{background:var(--ink);}
 .hamburger{display:none; background:none; border:none; padding:6px; flex-direction:column; gap:5px; flex-shrink:0;}
 .bar{display:block; width:22px; height:2px; background:var(--ink); border-radius:2px; transition:all .3s;}
 .hamburger.open .bar1{transform:rotate(45deg) translate(5px,5px);}
@@ -66,8 +64,7 @@ button{font-family:inherit; cursor:pointer;}
 .mobileNav.open{transform:translateY(0);}
 .mobileLink{color:var(--ink2); font-size:.85rem; font-weight:500; padding:.65rem 0; border-bottom:1px solid var(--cream3); text-transform:uppercase; letter-spacing:.08em;}
 .mobileLink:hover{color:var(--gold);}
-.mobileHireBtn{margin-top:.75rem; background:var(--gold); color:#fff; text-align:center; padding:.85rem; border-radius:8px; font-weight:600; font-size:.88rem; letter-spacing:.06em; text-transform:uppercase; display:block;}
-@media(max-width:900px){.navLinks,.hireBtn{display:none;} .hamburger{display:flex;}}
+@media(max-width:900px){.navLinks{display:none;} .hamburger{display:flex;margin-left:auto;}}
 
 /* ---------- Hero ---------- */
 .heroSection{padding-top:calc(64px + 3rem); padding-bottom:4rem; padding-left:clamp(1rem,4vw,3rem); padding-right:clamp(1rem,4vw,3rem); position:relative; overflow:hidden; background:var(--cream); max-width:1400px; margin:0 auto;}
@@ -230,7 +227,14 @@ button{font-family:inherit; cursor:pointer;}
 @media(max-width:1024px){.skillsLayout{grid-template-columns:1fr;}}
 @media(max-width:600px){.skillsGrid{grid-template-columns:1fr;}}
 .logo-marquee{margin-top:1.5rem; margin-bottom:0rem; overflow:hidden; position:relative; width:100%; mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent); -webkit-mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);}
-.logo-track{display:flex; align-items:center; gap:3rem; width:max-content; animation:marquee 35s linear infinite;}
+.logo-track{display:flex; align-items:center; width:max-content; animation:marquee 35s linear infinite;}
+.logo-item{display:grid; justify-items:center; width:96px; gap:5px; font-size:.82rem; color:var(--ink2);}
+.logo-marquee:hover .logo-track{animation-play-state:paused;}
+@media(prefers-reduced-motion:reduce){
+  .logo-marquee{mask-image:none; -webkit-mask-image:none;}
+  .logo-track{width:100%; flex-wrap:wrap; justify-content:center; row-gap:14px;}
+  .logo-item[aria-hidden]{display:none;}
+}
 .logo-track img{width:42px; height:52px; flex-shrink:0; transition:.3s ease; opacity:1; filter:none;}
 .logo-track img:hover{transform:translateY(-5px) scale(1.15);}
 @keyframes marquee{from{transform:translateX(0);} to{transform:translateX(-50%);}}
@@ -302,6 +306,34 @@ a.cValue:hover{color:var(--gold);}
 @media(max-width:768px){.aboutSection,.expSection,.projSection,.skillsSection,.certSection,.contactSection{padding:3.5rem 0;}}
 @media(max-width:576px){.aboutSection,.expSection,.projSection,.skillsSection,.certSection,.contactSection{padding:2.5rem 0;}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important;}}
+
+/* Education, featured projects and credentials */
+.heroRight .heroCard{padding:20px 24px;}
+.heroRight .cardTitle{font-size:1.18rem; line-height:1.35;}
+.heroRight .cardSub{font-size:.91rem; color:#695d4d;}
+.heroRight .cardLabel{color:#695d4d;}
+.edu,.selector{display:flex; align-items:center; gap:17px;}
+.edu .tile{display:flex; padding:12px; border-radius:13px; background:var(--cream2); color:#996417;}
+.grade{margin-left:auto; color:var(--teal); font:750 1.45rem var(--ff-serif); text-align:center; white-space:nowrap;}
+.grade small{display:block; color:#695d4d; font:500 .71rem var(--ff-sans); letter-spacing:.05em;}
+.heroCard.spotlight{box-shadow:none;}
+.spotlight [aria-live]{display:grid;}
+.spotlight .slide{grid-area:1/1;}
+.spotlight .slide[hidden]{display:block; visibility:hidden;}
+.selector{gap:10px; margin-bottom:9px; color:#695d4d; font-size:.8rem;}
+.selector .cardLabel{margin:0 auto 0 0; color:var(--teal);}
+.selector button{display:grid; place-items:center; width:32px; height:32px; border-radius:50%; color:inherit; border:1px solid var(--cream3); background:none;}
+.selector button:hover{background:var(--cream2);}
+.slide:not([hidden]){display:block; animation:fadeUp .3s ease;}
+.slide:hover .cardTitle{color:var(--teal);}
+.slide svg,.certLink svg{vertical-align:middle;}
+.projCard[id]{scroll-margin-top:calc(var(--nav-h) + 18px);}
+.certLink{color:#99530e;}
+@media(max-width:650px){
+  .heroRight .heroCard{padding:16px;}
+  .edu .tile{display:none;}
+  .selector{gap:6px;}
+}
 </style>
 </head>
 <body>
@@ -317,7 +349,6 @@ a.cValue:hover{color:var(--gold);}
       <li><a class="navLink" href="#certifications">Certifications</a></li>
       <li><a class="navLink" href="#contact">Contact</a></li>
     </ul>
-    <a href="#contact" class="hireBtn">Hire Me</a>
     <button class="hamburger" id="hamburger" aria-label="Menu">
       <span class="bar bar1"></span><span class="bar bar2"></span><span class="bar bar3"></span>
     </button>
@@ -331,7 +362,6 @@ a.cValue:hover{color:var(--gold);}
   <a class="mobileLink" href="#experience">Experience</a>
   <a class="mobileLink" href="#certifications">Certifications</a>
   <a class="mobileLink" href="#contact">Contact</a>
-  <a href="#contact" class="mobileHireBtn">Hire Me</a>
 </div>
 
 <!-- HERO -->
@@ -344,7 +374,7 @@ a.cValue:hover{color:var(--gold);}
       <p class="heroRole"><strong id="typedRole">Software Developer</strong><span class="cursor">|</span></p>
       <p class="heroDesc"><span class="goldShine">Software developer building full-stack applications with JavaScript, React, Node.js, Express, PostgreSQL, and MongoDB, alongside systems programming in C++ and Python. My work spans frontend development, backend logic, database design, and deployment, with a focus on making features reliable and practical to use. I prefer understanding a problem before choosing how to solve it, and I take ownership of the implementation through testing and debugging.</span></p>
       <div class="heroBtns">
-        <a href="#projects" class="btnSolid">View My Work →</a>
+        <a href="#projects" class="btnSolid">View My Work</a>
         <a href="Rajeshwaran_Resume.pdf" download class="btnOutline">Download Resume ↓</a>
       </div>
       <div class="heroSoc">
@@ -355,17 +385,39 @@ a.cValue:hover{color:var(--gold);}
       </div>
     </div>
     <div class="heroRight">
-      <div class="heroCard">
-        <div class="cardLabel">Education</div>
-        <div class="cardTitle">B.Tech, Information Technology</div>
-        <div class="cardSub">SRM Institute of Science and Technology · <b>CGPA 9.25/10</b> · Sep 2022 - May 2026</div>
-        <span class="cardTag">Class of 2026</span>
+      <div class="heroCard edu">
+        <span class="tile"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 12 4 22 9 12 14Z M6 11v5q6 5 12 0v-5M22 9v6"/></svg></span>
+        <div>
+          <div class="cardLabel">Education · Class of 2026</div>
+          <div class="cardTitle">B.Tech, Information Technology</div>
+          <div class="cardSub">SRM Institute of Science and Technology · Sep 2022 – May 2026</div>
+        </div>
+        <div class="grade">9.25<small>CGPA / 10</small></div>
       </div>
-      <div class="heroCard">
-        <div class="cardLabel">Featured Project</div>
-        <div class="cardTitle">FaultLine — API Failure Simulation Platform</div>
-        <div class="cardSub">A developer tool for simulating API failures, inspecting request execution, and testing application resilience.</div>
-        <span class="cardTag">JavaScript · React · Node.js · Express · PostgreSQL</span>
+      <div class="heroCard spotlight">
+        <div class="selector">
+          <span class="cardLabel">Featured project</span>
+          <button type="button" aria-label="Previous project"><svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <span id="projectCount">1 / 3</span>
+          <button type="button" aria-label="Next project"><svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <a class="slide" href="#faultline">
+            <div class="cardTitle">FaultLine — API Failure Simulation <svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+            <div class="cardSub">Simulate 15 types of API failures, inspect requests and replay recovery attempts.</div>
+            <span class="cardTag">TypeScript · React · Node.js · Express · PostgreSQL</span>
+          </a>
+          <a class="slide" href="#vizhuthugal" hidden>
+            <div class="cardTitle">Vizhuthugal — Community Loan Management <svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+            <div class="cardSub">Track balances, repayments and monthly bills for a community of 40+ borrowers.</div>
+            <span class="cardTag">Next.js · React · TypeScript · Supabase</span>
+          </a>
+          <a class="slide" href="#northstar" hidden>
+            <div class="cardTitle">Northstar — Campus Space Management <svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></div>
+            <div class="cardSub">Find available classrooms and labs, check schedules and prevent conflicting reservations.</div>
+            <span class="cardTag">JavaScript · React · PostgreSQL · Supabase</span>
+          </a>
+        </div>
       </div>
       <div class="statsRow">
         <div class="stat"><div class="statNum">3+</div><div class="statLabel">Apps Shipped</div></div>
@@ -386,7 +438,7 @@ a.cValue:hover{color:var(--gold);}
       <div class="rule"></div>
     </div>
     <div class="projGrid">
-      <div class="projCard reveal">
+      <div id="faultline" class="projCard reveal">
         <div class="emoji">⌯⌲</div>
         <div>
           <div class="projTitle">API Failure Simulation & Resilience-Testing Platform</div>
@@ -399,15 +451,15 @@ a.cValue:hover{color:var(--gold);}
             <li>Developed deterministic resilience workflows with seeded probability, replay, and multi-step failure/recovery attempts</li>
             <div class="tags"><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">TypeScript</span></div>
         <div style="display: flex; flex-direction: row; gap: 16px; align-items: center;">
-          <a class="projLink" href="https://github.com/Rajeshwarantask/API-Failure-app" target="_blank" rel="noopener">View on GitHub →</a>
-          <a class="projLink" href="https://faultline-api-app.vercel.app/" target="_blank" rel="noopener">View Live Project →</a>
+          <a class="projLink" href="https://github.com/Rajeshwarantask/API-Failure-app" target="_blank" rel="noopener">View Code <svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7" /><path d="M7 7h10v10" /></svg></a>
+          <a class="projLink" href="https://faultline-api-app.vercel.app/" target="_blank" rel="noopener">View Live Project <svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7" /><path d="M7 7h10v10" /></svg></a>
         </div>
       </div>
 
-      <div class="projCard flipCard reveal">
+      <div id="vizhuthugal" class="projCard flipCard reveal">
         <div class="cardInner">
           <div class="cardFront">
-            <div class="emoji">🗁</div>
+            <div class="emoji"><img src="https://api.iconify.design/lucide/landmark.svg" width="24" height="24" alt="Loan Management"></div>
             <div>
               <div class="projTitle">Community Loan Management System</div>
               <div class="projMeta">Jan 2026 – Mar 2026</div>
@@ -421,9 +473,9 @@ a.cValue:hover{color:var(--gold);}
             </ul>
             <div class="tags"><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">TypeScript</span></div>
             <div style="display: flex; flex-direction: row; gap: 16px; align-items: center;">
-              <a class="projLink" href="https://github.com/Rajeshwarantask/Loan-app" target="_blank" rel="noopener">View Code →</a>
-              <a class="projLink" href="https://vizhuthugal-sangam.vercel.app/" target="_blank" rel="noopener">View Live Project →</a>
-              <a class="projLink testimonial-toggle" href="#" onclick="toggleTestimonial(this); return false;">View Testimonial →</a>
+              <a class="projLink" href="https://github.com/Rajeshwarantask/Loan-app" target="_blank" rel="noopener">View Code<svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7" /><path d="M7 7h10v10" /></svg></a>
+              <a class="projLink" href="https://vizhuthugal-sangam.vercel.app/" target="_blank" rel="noopener">View Live Project<svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7" /><path d="M7 7h10v10" /></svg></a>
+              <a class="projLink testimonial-toggle" href="#" onclick="toggleTestimonial(this); return false;">View Testimonial<svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7" /><path d="M7 7h10v10" /></svg></a>
             </div>
           </div>
           <div class="cardBack">
@@ -464,8 +516,8 @@ a.cValue:hover{color:var(--gold);}
         </div>
       </div>
       
-      <div class="projCard reveal">
-        <div class="emoji">⚙</div>
+      <div id="northstar" class="projCard reveal">
+        <div class="emoji"><img src="https://api.iconify.design/lucide/school.svg" width="24" height="24" alt="Classroom App"></div>
         <div>
           <div class="projTitle">Campus Space Management System</div>
           <div class="projMeta">Jan 2025 – Jul 2025</div>
@@ -478,8 +530,16 @@ a.cValue:hover{color:var(--gold);}
         </ul>
         <div class="tags"><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">REST API</span><span class="tag">Express</span></div>
         <div style="display: flex; flex-direction: row; gap: 16px; align-items: center;">
-          <a class="projLink" href="https://github.com/Rajeshwarantask/Campus-Space-Management-App" target="_blank" rel="noopener">View on GitHub →</a>
-          <a class="projLink" href="classroom-web-app-qv.vercel.app" target="_blank" rel="noopener">View Live Project →</a>
+          <a class="projLink" href="https://github.com/Rajeshwarantask/Campus-Space-Management-App" target="_blank" rel="noopener"> View Code <svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17L17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+          <a class="projLink"href="https://classroom-web-app-qv.vercel.app" target="_blank" rel="noopener">View Live Project <svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17L17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
         </div>
       </div>
     </div>
@@ -504,19 +564,23 @@ a.cValue:hover{color:var(--gold);}
       </div>
       <div class="skillsGrid">
         <div class="sg reveal">
-          <div class="sgHead"><span class="sgIcon">⌨</span><span class="sgName">Languages</span></div>
+          <div class="sgHead"><span class="sgIcon"><img src="https://api.iconify.design/lucide/braces.svg?color=%23c8943a"
+     width="20" height="20" alt="Languages"></span><span class="sgName">Languages</span></div>
           <div class="sgTags"><span class="sgTag">JavaScript</span><span class="sgTag">C++</span><span class="sgTag">Python</span><span class="sgTag">C</span></div>
         </div>
         <div class="sg reveal">
-          <div class="sgHead"><span class="sgIcon">🗲</span><span class="sgName">Web Development</span></div>
+          <div class="sgHead"><span class="sgIcon"><img src="https://api.iconify.design/lucide/code-xml.svg?color=%23c8943a"
+     width="20" height="20" alt="Web Development"></span><span class="sgName">Web Development</span></div>
           <div class="sgTags"><span class="sgTag">React</span><span class="sgTag">Node</span><span class="sgTag">Express</span><span class="sgTag">HTML</span><span class="sgTag">CSS</span><span class="sgTag">REST APIs</span></div>
         </div>
         <div class="sg reveal">
-          <div class="sgHead"><span class="sgIcon">🗄</span><span class="sgName">Databases</span></div>
+          <div class="sgHead"><img src="https://api.iconify.design/lucide/database.svg?color=%23c8943a"
+     width="20" height="20" alt="Databases"><span class="sgName">Databases</span></div>
           <div class="sgTags"><span class="sgTag">MongoDB</span><span class="sgTag">PostgreSQL</span><span class="sgTag">MySQL</span></div>
         </div>
         <div class="sg reveal">
-          <div class="sgHead"><span class="sgIcon">🛠</span><span class="sgName">Tools</span></div>
+          <div class="sgHead"><span class="sgIcon"><img src="https://api.iconify.design/lucide/wrench.svg?color=%23c8943a"
+     width="20" height="20" alt="Tools"></span><span class="sgName">Tools</span></div>
           <div class="sgTags"><span class="sgTag">Git</span><span class="sgTag">GitHub</span><span class="sgTag">Postman</span><span class="sgTag">Jira</span><span class="sgTag">Docker</span></div>
         </div>
       </div>
@@ -567,28 +631,33 @@ a.cValue:hover{color:var(--gold);}
     </div>
         <div class="certGrid">
             <div class="certCard reveal">
-            <div class="certIcon">AI</div>
+            <div class="certIcon" style="color: #c8943a;">AI</div>
             <div class="certTitle">Craft Precise Prompts for AI Models</div>
             <div class="certIssuer">IBM </div>
             <div class="certDate">July 2026</div>
+            <a class="certLink" href="https://www.credly.com/badges/a532acb0-d402-4e35-a0b7-ded105b382a3" target="_blank" rel="noopener">View credential <svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
         </div>
       <div class="certCard reveal">
-        <div class="certIcon">JS</div>
+        <div class="certIcon" style="color: #c8943a;">JS</div>
         <div class="certTitle">Meta Programming with JavaScript</div>
         <div class="certIssuer">Meta</div>
         <div class="certDate">April 2025</div>
+        <a class="certLink" href="https://www.coursera.org/account/accomplishments/certificate/IFII3U1X45NP" target="_blank" rel="noopener">View credential <svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
       </div>
       <div class="certCard reveal">
-        <div class="certIcon">⛁</div>
+        <div class="certIcon"><img src="https://api.iconify.design/lucide/database.svg?color=%23c8943a"
+     width="24" height="24" alt="Databases"></div>
         <div class="certTitle">Big Data Computing — Elite + Silver</div>
         <div class="certIssuer">NPTEL</div>
         <div class="certDate">September 2024</div>
+        <a class="certLink" href="https://drive.google.com/file/d/1FGPUs6p7DbX7kLdzdC8eUA3oPLRu9Alp/view" target="_blank" rel="noopener">View credential <svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
       </div>
       <div class="certCard reveal">
-        <div class="certIcon">Py</div>
+        <div class="certIcon"><img src="https://cdn.simpleicons.org/python/c8943a" width="24" alt="Python"></div>
         <div class="certTitle">Python Essentials</div>
         <div class="certIssuer">Cisco</div>
         <div class="certDate">July 2023</div>
+        <a class="certLink" href="https://www.credly.com/badges/f05954be-3ed8-4f43-8169-be0a3b0285b6" target="_blank" rel="noopener">View credential <svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
       </div>
     </div>
     
@@ -625,10 +694,10 @@ a.cValue:hover{color:var(--gold);}
         <p class="contactDesc">Whether it's a <strong>full-stack build</strong>, a dashboard that needs to hold up under messy real data, or a freelance project — I'd like to hear about it.</p>
         <div class="cItems">
           <div class="cItem"><div class="cIc">☎</div><div><span class="cLabel">Phone</span><a class="cValue" href="tel:+919025294435">+91 9025294435</a></div></div>
-          <div class="cItem"><div class="cIc">✉</div><div><span class="cLabel">Email</span><a class="cValue" href="mailto:rajeshwaran9585rajesh@gmail.com">rajeshwaran9585rajesh@gmail.com</a></div></div>
-          <div class="cItem"><div class="cIc">in</div><div><span class="cLabel">LinkedIn</span><a class="cValue" href="https://linkedin.com/in/rajeshwaran1" target="_blank" rel="noopener">linkedin.com/in/rajeshwaran1</a></div></div>
-          <div class="cItem"><div class="cIc">G</div><div><span class="cLabel">GitHub</span><a class="cValue" href="https://github.com/Rajeshwarantask" target="_blank" rel="noopener">github.com/Rajeshwarantask</a></div></div>
-          <div class="cItem"><div class="cIc">🖈</div><div><span class="cLabel">location</span><a class="cValue" target="_blank" rel="noopener">Chennai, TamilNadu</a></div></div>
+          <div class="cItem"><div class="cIc" style="font-weight: bold;">✉</div><div><span class="cLabel">Email</span><a class="cValue" href="mailto:rajeshwaran9585rajesh@gmail.com">rajeshwaran9585rajesh@gmail.com</a></div></div>
+          <div class="cItem"><div class="cIc" style="font-weight: bold;">in</div><div><span class="cLabel">LinkedIn</span><a class="cValue" href="https://linkedin.com/in/rajeshwaran1" target="_blank" rel="noopener">linkedin.com/in/rajeshwaran1</a></div></div>
+          <div class="cItem"><div class="cIc"><img src="https://cdn.simpleicons.org/github" height="20" width="20" alt="GitHub"></div><div><span class="cLabel">GitHub</span><a class="cValue" href="https://github.com/Rajeshwarantask" target="_blank" rel="noopener">github.com/Rajeshwarantask</a></div></div>
+          <div class="cItem"><div class="cIc"><img src="https://api.iconify.design/lucide/map-pin.svg" height="20" width="20" alt="Location"></div><div><span class="cLabel">location</span><a class="cValue" target="_blank" rel="noopener">Chennai, TamilNadu</a></div></div>
         </div>
       </div>
       <div class="right reveal">
@@ -646,12 +715,14 @@ a.cValue:hover{color:var(--gold);}
           <div class="formGroup">
             <label class="label" for="subject">Subject</label>
             <p class="fieldHint">Press Ctrl + Enter to insert a suggested Subject.</p>
-            <input type="text" id="subject" name="subject" class="input" placeholder="Regarding a Software Developer Opportunity" required />
+            <input type="text" id="subject" name="subject" class="input" placeholder="Software developer opportunity" required />
           </div>
           <div class="formGroup">
             <label class="label" for="message">Message *</label>
             <p class="fieldHint">Press Ctrl + Enter to insert a suggested message.</p>
-            <textarea id="message" name="message" class="input" placeholder="Hi Rajeshwaran, I came across your portfolio and was impressed by your background and work. I'm reaching out regarding....." rows="5" required ></textarea>
+            <textarea id="message" name="message" class="input" placeholder="Hi Rajeshwaran,
+
+I came across your portfolio and was impressed by your background and work. I'm reaching out regarding....." rows="5" required ></textarea>
           </div>
           <button type="submit" class="submitBtn">Send Message</button>
           <p class="fnote">Opens your email client with this message pre-filled.</p>
@@ -674,6 +745,35 @@ a.cValue:hover{color:var(--gold);}
 </footer>
 
 <script>
+// Keep the card still while a visitor reads or navigates it.
+const spotlight = document.querySelector('.spotlight');
+const slides = spotlight.querySelectorAll('.slide');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let featuredIndex = 0;
+let rotationTimer;
+
+function moveProject(step) {
+  featuredIndex = (featuredIndex + step + slides.length) % slides.length;
+  slides.forEach((slide, i) => { slide.hidden = i !== featuredIndex; });
+  document.getElementById('projectCount').textContent = (featuredIndex + 1) + ' / ' + slides.length;
+}
+
+function updateRotation() {
+  clearInterval(rotationTimer);
+  const paused = reducedMotion.matches || document.hidden || spotlight.matches(':hover, :focus-within');
+  spotlight.querySelector('[aria-live]').setAttribute('aria-live', paused ? 'polite' : 'off');
+  if (!paused) rotationTimer = setInterval(() => moveProject(1), 5000);
+}
+
+spotlight.querySelectorAll('button').forEach((button, index) => {
+  button.addEventListener('click', () => moveProject(index === 0 ? -1 : 1));
+});
+['mouseenter', 'mouseleave', 'focusin'].forEach(event => spotlight.addEventListener(event, updateRotation));
+spotlight.addEventListener('focusout', () => requestAnimationFrame(updateRotation));
+document.addEventListener('visibilitychange', updateRotation);
+reducedMotion.addEventListener('change', updateRotation);
+updateRotation();
+
 // Navbar scroll state
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
@@ -687,7 +787,7 @@ hamburger.addEventListener('click', () => {
   hamburger.classList.toggle('open');
   mobileNav.classList.toggle('open');
 });
-document.querySelectorAll('.mobileLink, .mobileHireBtn').forEach(el => {
+document.querySelectorAll('.mobileLink').forEach(el => {
   el.addEventListener('click', () => { hamburger.classList.remove('open'); mobileNav.classList.remove('open'); });
 });
 
@@ -806,7 +906,7 @@ function insertSuggestion(field, getSuggestion) {
 
 // Suggested subject
 insertSuggestion(subjectField, () =>
-  'Regarding a Software Developer Opportunity'
+  'Software developer opportunity'
 );
 
 // Suggested message
@@ -853,40 +953,21 @@ Email: ${email}`;
 
 
 const skills = [
-  "javascript",
-  "typescript",
-  "react",
-  "nodedotjs",
-  "express",
-  "html5",
-  "css",
-  "mongodb",
-  "postgresql",
-  "git",
-  "github",
-  "postman",
-  "docker",
-  "cplusplus",
-  "python",
-  "githubactions",
-  "jira",
+  ['javascript', 'JavaScript'], ['typescript', 'TypeScript'], ['react', 'React'],
+  ['nodedotjs', 'Node.js'], ['express', 'Express'], ['html5', 'HTML5'],
+  ['css', 'CSS'], ['mongodb', 'MongoDB'], ['postgresql', 'PostgreSQL'],
+  ['git', 'Git'], ['github', 'GitHub'], ['postman', 'Postman'],
+  ['docker', 'Docker'], ['cplusplus', 'C++'], ['python', 'Python'],
+  ['githubactions', 'GitHub Actions'], ['jira', 'Jira']
 ];
 
-const track = document.querySelector(".logo-track");
-
-track.innerHTML = [...skills, ...skills]
-  .map(
-    skill => `
-      <img
-        src="https://cdn.simpleicons.org/${skill}"
-        alt="${skill}"
-        loading="lazy">
-    `
-  )
-  .join("");
-
-
-
+const track = document.querySelector('.logo-track');
+track.innerHTML = [...skills, ...skills].map(([slug, name], index) => `
+  <span class="logo-item" ${index >= skills.length ? 'aria-hidden="true"' : ''}>
+    <img src="https://cdn.simpleicons.org/${slug}" alt="" loading="lazy">
+    <span>${name}</span>
+  </span>
+`).join('');
 </script>
 </body>
 </html>
