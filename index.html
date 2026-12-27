@@ -55,8 +55,6 @@ button{font-family:inherit; cursor:pointer;}
 .navLink::after{content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px; background:var(--gold); transition:width .25s;}
 .navLink:hover, .navLink.active{color:var(--gold);}
 .navLink:hover::after, .navLink.active::after{width:100%;}
-.hireBtn{background:var(--gold); color:#fff; padding:.5rem 1.4rem; border-radius:6px; font-size:.78rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; transition:all .25s; white-space:nowrap; flex-shrink:0; border:none; display:inline-block;}
-.hireBtn:hover{background:var(--ink);}
 .hamburger{display:none; background:none; border:none; padding:6px; flex-direction:column; gap:5px; flex-shrink:0;}
 .bar{display:block; width:22px; height:2px; background:var(--ink); border-radius:2px; transition:all .3s;}
 .hamburger.open .bar1{transform:rotate(45deg) translate(5px,5px);}
@@ -66,8 +64,7 @@ button{font-family:inherit; cursor:pointer;}
 .mobileNav.open{transform:translateY(0);}
 .mobileLink{color:var(--ink2); font-size:.85rem; font-weight:500; padding:.65rem 0; border-bottom:1px solid var(--cream3); text-transform:uppercase; letter-spacing:.08em;}
 .mobileLink:hover{color:var(--gold);}
-.mobileHireBtn{margin-top:.75rem; background:var(--gold); color:#fff; text-align:center; padding:.85rem; border-radius:8px; font-weight:600; font-size:.88rem; letter-spacing:.06em; text-transform:uppercase; display:block;}
-@media(max-width:900px){.navLinks,.hireBtn{display:none;} .hamburger{display:flex;}}
+@media(max-width:900px){.navLinks{display:none;} .hamburger{display:flex;margin-left:auto;}}
 
 /* ---------- Hero ---------- */
 .heroSection{padding-top:calc(64px + 3rem); padding-bottom:4rem; padding-left:clamp(1rem,4vw,3rem); padding-right:clamp(1rem,4vw,3rem); position:relative; overflow:hidden; background:var(--cream); max-width:1400px; margin:0 auto;}
@@ -230,7 +227,14 @@ button{font-family:inherit; cursor:pointer;}
 @media(max-width:1024px){.skillsLayout{grid-template-columns:1fr;}}
 @media(max-width:600px){.skillsGrid{grid-template-columns:1fr;}}
 .logo-marquee{margin-top:1.5rem; margin-bottom:0rem; overflow:hidden; position:relative; width:100%; mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent); -webkit-mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);}
-.logo-track{display:flex; align-items:center; gap:3rem; width:max-content; animation:marquee 35s linear infinite;}
+.logo-track{display:flex; align-items:center; width:max-content; animation:marquee 35s linear infinite;}
+.logo-item{display:grid; justify-items:center; width:96px; gap:5px; font-size:.82rem; color:var(--ink2);}
+.logo-marquee:hover .logo-track{animation-play-state:paused;}
+@media(prefers-reduced-motion:reduce){
+  .logo-marquee{mask-image:none; -webkit-mask-image:none;}
+  .logo-track{width:100%; flex-wrap:wrap; justify-content:center; row-gap:14px;}
+  .logo-item[aria-hidden]{display:none;}
+}
 .logo-track img{width:42px; height:52px; flex-shrink:0; transition:.3s ease; opacity:1; filter:none;}
 .logo-track img:hover{transform:translateY(-5px) scale(1.15);}
 @keyframes marquee{from{transform:translateX(0);} to{transform:translateX(-50%);}}
@@ -312,7 +316,10 @@ a.cValue:hover{color:var(--gold);}
 .edu .tile{display:flex; padding:12px; border-radius:13px; background:var(--cream2); color:#996417;}
 .grade{margin-left:auto; color:var(--teal); font:750 1.45rem var(--ff-serif); text-align:center; white-space:nowrap;}
 .grade small{display:block; color:#695d4d; font:500 .71rem var(--ff-sans); letter-spacing:.05em;}
-.heroCard.spotlight{border-left:4px solid #c28f37;}
+.heroCard.spotlight{box-shadow:none;}
+.spotlight [aria-live]{display:grid;}
+.spotlight .slide{grid-area:1/1;}
+.spotlight .slide[hidden]{display:block; visibility:hidden;}
 .selector{gap:10px; margin-bottom:9px; color:#695d4d; font-size:.8rem;}
 .selector .cardLabel{margin:0 auto 0 0; color:var(--teal);}
 .selector button{display:grid; place-items:center; width:32px; height:32px; border-radius:50%; color:inherit; border:1px solid var(--cream3); background:none;}
@@ -342,7 +349,6 @@ a.cValue:hover{color:var(--gold);}
       <li><a class="navLink" href="#certifications">Certifications</a></li>
       <li><a class="navLink" href="#contact">Contact</a></li>
     </ul>
-    <a href="#contact" class="hireBtn">Hire Me</a>
     <button class="hamburger" id="hamburger" aria-label="Menu">
       <span class="bar bar1"></span><span class="bar bar2"></span><span class="bar bar3"></span>
     </button>
@@ -356,7 +362,6 @@ a.cValue:hover{color:var(--gold);}
   <a class="mobileLink" href="#experience">Experience</a>
   <a class="mobileLink" href="#certifications">Certifications</a>
   <a class="mobileLink" href="#contact">Contact</a>
-  <a href="#contact" class="mobileHireBtn">Hire Me</a>
 </div>
 
 <!-- HERO -->
@@ -725,18 +730,34 @@ a.cValue:hover{color:var(--gold);}
 </footer>
 
 <script>
-// Change the featured project only when the visitor asks.
-const slides = document.querySelectorAll('.spotlight .slide');
+// Keep the card still while a visitor reads or navigates it.
+const spotlight = document.querySelector('.spotlight');
+const slides = spotlight.querySelectorAll('.slide');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let featuredIndex = 0;
-document.querySelectorAll('.selector button').forEach((button, index) => {
-  button.addEventListener('click', () => {
-    const step = index === 0 ? -1 : 1;
-    featuredIndex = (featuredIndex + step + slides.length) % slides.length;
-    slides.forEach((slide, i) => { slide.hidden = i !== featuredIndex; });
-    document.getElementById('projectCount').textContent = (featuredIndex + 1) + ' / ' + slides.length;
-  });
-});
+let rotationTimer;
 
+function moveProject(step) {
+  featuredIndex = (featuredIndex + step + slides.length) % slides.length;
+  slides.forEach((slide, i) => { slide.hidden = i !== featuredIndex; });
+  document.getElementById('projectCount').textContent = (featuredIndex + 1) + ' / ' + slides.length;
+}
+
+function updateRotation() {
+  clearInterval(rotationTimer);
+  const paused = reducedMotion.matches || document.hidden || spotlight.matches(':hover, :focus-within');
+  spotlight.querySelector('[aria-live]').setAttribute('aria-live', paused ? 'polite' : 'off');
+  if (!paused) rotationTimer = setInterval(() => moveProject(1), 5000);
+}
+
+spotlight.querySelectorAll('button').forEach((button, index) => {
+  button.addEventListener('click', () => moveProject(index === 0 ? -1 : 1));
+});
+['mouseenter', 'mouseleave', 'focusin'].forEach(event => spotlight.addEventListener(event, updateRotation));
+spotlight.addEventListener('focusout', () => requestAnimationFrame(updateRotation));
+document.addEventListener('visibilitychange', updateRotation);
+reducedMotion.addEventListener('change', updateRotation);
+updateRotation();
 
 // Navbar scroll state
 const navbar = document.getElementById('navbar');
@@ -751,7 +772,7 @@ hamburger.addEventListener('click', () => {
   hamburger.classList.toggle('open');
   mobileNav.classList.toggle('open');
 });
-document.querySelectorAll('.mobileLink, .mobileHireBtn').forEach(el => {
+document.querySelectorAll('.mobileLink').forEach(el => {
   el.addEventListener('click', () => { hamburger.classList.remove('open'); mobileNav.classList.remove('open'); });
 });
 
@@ -917,40 +938,21 @@ Email: ${email}`;
 
 
 const skills = [
-  "javascript",
-  "typescript",
-  "react",
-  "nodedotjs",
-  "express",
-  "html5",
-  "css",
-  "mongodb",
-  "postgresql",
-  "git",
-  "github",
-  "postman",
-  "docker",
-  "cplusplus",
-  "python",
-  "githubactions",
-  "jira",
+  ['javascript', 'JavaScript'], ['typescript', 'TypeScript'], ['react', 'React'],
+  ['nodedotjs', 'Node.js'], ['express', 'Express'], ['html5', 'HTML5'],
+  ['css', 'CSS'], ['mongodb', 'MongoDB'], ['postgresql', 'PostgreSQL'],
+  ['git', 'Git'], ['github', 'GitHub'], ['postman', 'Postman'],
+  ['docker', 'Docker'], ['cplusplus', 'C++'], ['python', 'Python'],
+  ['githubactions', 'GitHub Actions'], ['jira', 'Jira']
 ];
 
-const track = document.querySelector(".logo-track");
-
-track.innerHTML = [...skills, ...skills]
-  .map(
-    skill => `
-      <img
-        src="https://cdn.simpleicons.org/${skill}"
-        alt="${skill}"
-        loading="lazy">
-    `
-  )
-  .join("");
-
-
-
+const track = document.querySelector('.logo-track');
+track.innerHTML = [...skills, ...skills].map(([slug, name], index) => `
+  <span class="logo-item" ${index >= skills.length ? 'aria-hidden="true"' : ''}>
+    <img src="https://cdn.simpleicons.org/${slug}" alt="" loading="lazy">
+    <span>${name}</span>
+  </span>
+`).join('');
 </script>
 </body>
 </html>
