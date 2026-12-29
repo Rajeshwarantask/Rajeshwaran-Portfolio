@@ -180,7 +180,7 @@ button{font-family:inherit; cursor:pointer;}
 .emoji{width:52px; height:52px; border-radius:14px; background:linear-gradient(135deg, rgba(200,148,58,.12), rgba(42,107,107,.08)); border:1px solid rgba(200,148,58,.2); display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0;}
 .projTitle{font-family:var(--ff-serif); font-size:1.1rem; font-weight:600; color:var(--ink); line-height:1.25;}
 .projMeta{font-size:.72rem; color:var(--muted); font-weight:500; letter-spacing:.04em; text-transform:uppercase;}
-.projDesc{color:var(--muted); font-size:.87rem; line-height:1.75; flex-grow:1;}
+.projDesc {color: var(--muted); font-size: .87rem; line-height: 1.75; flex-grow: 0; margin: 0; }
 .projPoints{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.4rem;}
 .projPoints li{color:var(--muted); font-size:.83rem; line-height:1.55; padding-left:1.1rem; position:relative;}
 .projPoints li::before{content:'→'; position:absolute; left:0; color:var(--teal); font-weight:600;}
@@ -429,7 +429,7 @@ a.cValue:hover{color:var(--gold);}
 </section>
 
 
-<!-- PROJECTS -->
+<!-- Replace the existing #projects section. Uses the site's CSS and toggleTestimonial(). -->
 <section id="projects" class="projSection">
   <div class="inner">
     <div class="secWrap reveal">
@@ -441,111 +441,123 @@ a.cValue:hover{color:var(--gold);}
       <div id="faultline" class="projCard reveal">
         <div class="emoji">⌯⌲</div>
         <div>
-          <div class="projTitle">API Failure Simulation & Resilience-Testing Platform</div>
+          <div class="projTitle">FaultLine — API Failure Simulation &amp; Resilience Testing</div>
           <div class="projMeta">Aug 2026 – Sep 2026</div>
         </div>
-        <p class="projDesc">Built to simulate unreliable API behavior in a controlled environment, allowing developers to reproduce failures, inspect request execution, and test how applications respond to errors, degraded services, and recovery scenarios.</p>
+        <p class="projDesc">A developer platform for testing how applications behave when APIs fail. FaultLine sits between a client application and its backend, intercepting requests and injecting configured failures while allowing unmatched traffic to pass through. Developers can reproduce intermittent errors, validate retry, and test recovery without modifying upstream services.</p>
         <ul class="projPoints">
-            <li>Engineered a programmable request interception engine matching method, path, headers, query parameters, and request body</li>
-            <li>Implemented 15 failure conditions covering HTTP errors, timeouts, latency, connection failures, and malformed responses.</li>
-            <li>Developed deterministic resilience workflows with seeded probability, replay, and multi-step failure/recovery attempts</li>
-            <div class="tags"><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">TypeScript</span></div>
-        <div style="display: flex; flex-direction: row; gap: 16px; align-items: center;">
-          <a class="projLink" href="https://github.com/Rajeshwarantask/API-Failure-app" target="_blank" rel="noopener">View Code <svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7" /><path d="M7 7h10v10" /></svg></a>
-          <a class="projLink" href="https://faultline-api-app.vercel.app/" target="_blank" rel="noopener">View Live Project <svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7" /><path d="M7 7h10v10" /></svg></a>
+          <li><strong>Configurable failure injection</strong> — An Express proxy matches request methods, paths, headers, query parameters and bodies to inject 15 failure modes, like timeouts, HTTP errors.</li>
+          <li><strong>Repeatable simulations</strong> — A seeded 32-bit Linear Congruential Generator (LCG) makes probability-based scenarios reproducible.</li>
+          <li><strong>Recovery testing</strong> — Ordered failure sequences (401 → 429 → success) let developers validate multi-step application recovery.</li>
+          <li><strong>Execution analysis</strong> — PostgreSQL stores individual execution records for request replay with overrides and side-by-side status, latency and payload comparison.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">TypeScript</span>
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Drizzle ORM</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center">
+          <a class="projLink" href="https://github.com/Rajeshwarantask/API-Failure-app" target="_blank" rel="noopener" aria-label="View Code for FaultLine">View Code <span aria-hidden="true">↗</span></a>
+          <a class="projLink" href="https://faultline-api-app.vercel.app/" target="_blank" rel="noopener" aria-label="View Live Project for FaultLine">View Live Project <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
       <div id="vizhuthugal" class="projCard flipCard reveal">
         <div class="cardInner">
           <div class="cardFront">
-            <div class="emoji"><img src="https://api.iconify.design/lucide/landmark.svg" width="24" height="24" alt="Loan Management"></div>
-            <div>
-              <div class="projTitle">Community Loan Management System</div>
-              <div class="projMeta">Jan 2026 – Mar 2026</div>
-            </div>
-            <p class="projDesc">Built to replace manual loan bookkeeping with a centralized digital platform, helping a community of 40+ borrowers track loans, repayments, and outstanding balances accurately</p>
-            <ul class="projPoints">
-              <li>Architected a centralized admin dashboard displaying real-time EMI collection status, pending payments, top-up loan tracking, additional principal payments.</li>
-              <li>Multi-tier balance recovery mechanism for incomplete historical records</li>
-              <li>Financial engine that carries forward unpaid payments across billing periods</li>
-              <li>Responsive admin dashboard tracking disbursements, EMI progress, and repayment status</li>
-            </ul>
-            <div class="tags"><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">TypeScript</span></div>
-            <div style="display: flex; flex-direction: row; gap: 16px; align-items: center;">
-              <a class="projLink" href="https://github.com/Rajeshwarantask/Loan-app" target="_blank" rel="noopener">View Code<svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7" /><path d="M7 7h10v10" /></svg></a>
-              <a class="projLink" href="https://vizhuthugal-sangam.vercel.app/" target="_blank" rel="noopener">View Live Project<svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7" /><path d="M7 7h10v10" /></svg></a>
-              <a class="projLink testimonial-toggle" href="#" onclick="toggleTestimonial(this); return false;">View Testimonial<svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7" /><path d="M7 7h10v10" /></svg></a>
-            </div>
+        <div class="emoji"><img src="https://api.iconify.design/lucide/landmark.svg" width="24" height="24" alt=""></div>
+        <div>
+          <div class="projTitle">Vizhuthugal — Community Loan Management System</div>
+          <div class="projMeta">Nov 2025 – Mar 2026</div>
+        </div>
+        <p class="projDesc">A financial management web application built for 40+ borrowers to replace manual loan bookkeeping. The system centralizes loans and repayment records, calculates monthly dues and updates outstanding balances as payments are recorded. Treasurers can monitor collections while members independently access their loan information.</p>
+        <ul class="projPoints">
+          <li><strong>Loan lifecycle management</strong> — Manage disbursements, EMI schedules, loan top-ups and additional principal payments through a centralized application.</li>
+          <li><strong>Automated billing</strong> — Backend financial logic calculates outstanding dues and carries unpaid amounts into subsequent billing periods.</li>
+          <li><strong>Balance recovery</strong> — Multi-tier fallback calculations recover loan balances when historical payment records are incomplete.</li>
+          <li><strong>Collection monitoring</strong> — A React dashboard presents EMI progress, pending payments and financial summaries for reconciliation and reporting.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center">
+          <a class="projLink" href="https://github.com/Rajeshwarantask/Loan-app" target="_blank" rel="noopener" aria-label="View Code for Vizhuthugal">View Code <span aria-hidden="true">↗</span></a>
+          <a class="projLink" href="https://vizhuthugal-sangam.vercel.app/" target="_blank" rel="noopener" aria-label="View Live Project for Vizhuthugal">View Live Project <span aria-hidden="true">↗</span></a>
+          <a class="projLink testimonial-toggle" href="#vizhuthugal" onclick="toggleTestimonial(this); return false;">View Testimonials</a>
+        </div>
           </div>
           <div class="cardBack">
-            <button class="backBtn" onclick="toggleTestimonial(this); return false;">← Back to project</button>
+            <button type="button" class="backBtn" onclick="toggleTestimonial(this)">← Back to project</button>
             <div class="testiList">
               <div class="testiItem">
-                  <div class="testiinfo">
-                      <span class="testiQuoteIcon">👤</span>
-                      <span class="testiName">Parthiban</span>
-                      <span class="testiRole">Treasurer</span>
-                      <span class="ratings">⭐⭐⭐⭐⭐</span>
-                  </div>
-                  <div class="testiTitle">Finally, no more notebooks</div>
-                  <p class="testiText">Track member payments, monitor balances and generate reports—all from a single, clean dashboard . Nomore notebooks, just organized records at your fingertips.</p>
-              </div>
-                <div class="testiItem">
-                  <div class="testiinfo">
-                      <span class="testiQuoteIcon">👤</span>
-                      <span class="testiName">Mohan</span>
-                      <span class="testiRole">Client</span>
-                      <span class="ratings">⭐⭐⭐⭐</span>
-                  </div>
-                  <div class="testiTitle">Helps to track my loan data</div>
-                  <p class="testiText">Checking my dues takes just a few seconds now. It's <span class="highlight-word">easier</span> than keeping track manually or asking for updates.</p>
+                <div class="testiinfo">
+                  <span class="testiQuoteIcon" aria-hidden="true">👤</span>
+                  <span class="testiName">Parthiban</span>
+                  <span class="testiRole">Treasurer</span>
+                  <span class="ratings">⭐⭐⭐⭐⭐</span>
+                </div>
+                <div class="testiTitle">Finally, no more notebooks</div>
+                <p class="testiText">Track member payments, monitor balances and generate reports—all from a single, clean dashboard . Nomore notebooks, just organized records at your fingertips.</p>
               </div>
               <div class="testiItem">
-                  <div class="testiinfo">
-                      <span class="testiQuoteIcon">👤</span>
-                      <span class="testiName">Sudeshwaran</span>
-                      <span class="testiRole">Client</span>
-                      <span class="ratings">⭐⭐⭐⭐⭐</span>
-                  </div>
-                  <div class="testiTitle">Much <span class="highlight-word">easier</span> to check my balance</div>
-                  <p class="testiText">I used to have to ask around to know what I still owed. Now I just log in and it's right there.</p>
+                <div class="testiinfo">
+                  <span class="testiQuoteIcon" aria-hidden="true">👤</span>
+                  <span class="testiName">Mohan</span>
+                  <span class="testiRole">Client</span>
+                  <span class="ratings">⭐⭐⭐⭐</span>
+                </div>
+                <div class="testiTitle">Helps to track my loan data</div>
+                <p class="testiText">Checking my dues takes just a few seconds now. It's <span class="highlight-word">easier</span> than keeping track manually or asking for updates.</p>
+              </div>
+              <div class="testiItem">
+                <div class="testiinfo">
+                  <span class="testiQuoteIcon" aria-hidden="true">👤</span>
+                  <span class="testiName">Sudeshwaran</span>
+                  <span class="testiRole">Client</span>
+                  <span class="ratings">⭐⭐⭐⭐⭐</span>
+                </div>
+                <div class="testiTitle">Much <span class="highlight-word">easier</span> to check my balance</div>
+                <p class="testiText">I used to have to ask around to know what I still owed. Now I just log in and it's right there.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
-      
+
       <div id="northstar" class="projCard reveal">
-        <div class="emoji"><img src="https://api.iconify.design/lucide/school.svg" width="24" height="24" alt="Classroom App"></div>
+        <div class="emoji"><img src="https://api.iconify.design/lucide/school.svg" width="24" height="24" alt=""></div>
         <div>
-          <div class="projTitle">Campus Space Management System</div>
-          <div class="projMeta">Jan 2025 – Jul 2025</div>
+          <div class="projTitle">Northstar — Campus Scheduling &amp; Resource Management</div>
+          <div class="projMeta">Oct 2025 – Jan 2026</div>
         </div>
-        <p class="projDesc">A campus resource management platform that uses institutional timetable data to help students and faculty discover available classrooms, labs and academic schedules, while supporting resource booking and conflict-aware planning.</p>
+        <p class="projDesc">A timetable-driven campus platform that helps students, faculty and administrators locate facilities and coordinate academic activities. Northstar combines academic schedules, reservations and operational restrictions in a shared availability engine. Faculty can find a suitable room and reserve eligible spaces, reducing manual searches and coordination.</p>
         <ul class="projPoints">
-          <li>Built a shared timetable-driven engine to determine availability across classrooms, labs, faculty and student sections.</li>
-          <li>Implemented resource discovery, detailed room lookup and classroom/lab reservations with availability and operational checks.</li>
-          <li>Developed conflict-aware resource planning with alternative suggestions, alongside dashboards for academic schedules, reservations and room status.</li>
+          <li><strong>Availability engine</strong> — Evaluates timetable periods, active reservations and room restrictions, treating incomplete timetable data as unknown.</li>
+          <li><strong>Resource discovery</strong> — Search classrooms, laboratories, faculty and sections with filters for building, capacity, equipment and schedule.</li>
+          <li><strong>Booking and access control</strong> — Uses PostgreSQL reservation functions, Supabase authentication and role-based access rules to validate booking requests.</li>
+          <li><strong>Administration Control</strong> — Supports CSV timetable imports and monitoring dashboards that present academic schedules, reservations and room status.</li>
         </ul>
-        <div class="tags"><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">REST API</span><span class="tag">Express</span></div>
-        <div style="display: flex; flex-direction: row; gap: 16px; align-items: center;">
-          <a class="projLink" href="https://github.com/Rajeshwarantask/Campus-Space-Management-App" target="_blank" rel="noopener"> View Code <svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M7 17L17 7" />
-              <path d="M7 7h10v10" />
-            </svg>
-          </a>
-          <a class="projLink"href="https://classroom-web-app-qv.vercel.app" target="_blank" rel="noopener">View Live Project <svg aria-hidden="true" width="10" height="18" viewBox="3 0 18 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M7 17L17 7" />
-              <path d="M7 7h10v10" />
-            </svg>
-          </a>
+        <div class="tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">React</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Jest</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center">
+          <a class="projLink" href="https://github.com/Rajeshwarantask/Campus-Space-Management-App" target="_blank" rel="noopener" aria-label="View Code for Northstar">View Code <span aria-hidden="true">↗</span></a>
+          <a class="projLink" href="https://classroom-web-app-qv.vercel.app" target="_blank" rel="noopener" aria-label="View Live Project for Northstar">View Live Project <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
   </div>
-  
 </section>
+
 
 
 
